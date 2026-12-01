@@ -3,7 +3,7 @@ site_description: Make and interpret scientific observations, publish semantic m
 use_directory_urls: false
 theme:
   name: readthedocs
-  navigation_depth: 3
+  navigation_depth: 5
   collapse_navigation: false
 extra_css:
   - stylesheets/klab.css
@@ -17,10 +17,14 @@ nav:
   - Get started:
       - Set up k.LAB Modeler: guide/setup.md
       - Make your first observation: guide/observations.md
+  - Digital twins:
+      - Choose or create a twin: digital-twins/index.md
+      - Work in a twin: digital-twins/working.md
+      - Read a result and its provenance: guide/results.md
+      - Access and lifetime: digital-twins/lifetime.md
   - Work with observations:
       - Find the meaning you need: guide/meaning.md
       - How k.LAB chooses a method: guide/resolution.md
-      - Read a result and its provenance: guide/results.md
       - Diagnose a failed request: guide/troubleshooting.md
       - k.LAB terms in context: guide/glossary.md
   - Model and publish:
@@ -30,6 +34,37 @@ nav:
       - Use an authority and its codelists: modeling/authorities.md
       - Run behaviors and applications: modeling/behaviors.md
       - Review a contribution: modeling/review.md
+  - Reference:
+      - Languages:
+          - Choose a language: reference/languages/index.md
+          - Observable expressions: reference/languages/observables.md
+          - Worldview ontologies: reference/languages/worldview.md
+          - k.IM and expressions: reference/languages/kim.md
+          - Observation strategies: reference/languages/strategies.md
+          - k.Actors: reference/languages/kactors.md
+      - Scopes: reference/scopes.md
+      - Services:
+          - Common service contracts: reference/services/index.md
+          - Resources:
+              - Overview: reference/services/resources/index.md
+              - Public API: reference/services/resources/api.md
+              - Configuration: reference/services/resources/configuration.md
+              - Web API: reference/services/resources/web-api.md
+          - Reasoner:
+              - Overview: reference/services/reasoner/index.md
+              - Public API: reference/services/reasoner/api.md
+              - Configuration: reference/services/reasoner/configuration.md
+              - Web API: reference/services/reasoner/web-api.md
+          - Resolver:
+              - Overview: reference/services/resolver/index.md
+              - Public API: reference/services/resolver/api.md
+              - Configuration: reference/services/resolver/configuration.md
+              - Web API: reference/services/resolver/web-api.md
+          - Runtime:
+              - Overview: reference/services/runtime/index.md
+              - Public API: reference/services/runtime/api.md
+              - Configuration: reference/services/runtime/configuration.md
+              - Web API: reference/services/runtime/web-api.md
   - Java developers:
       - Set up a client project: developers/java.md
       - Submit an observation: developers/observations.md

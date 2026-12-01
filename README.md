@@ -1,6 +1,6 @@
 # k.LAB Handbook
 
-The first edition follows a reader from signing in to Modeler and making a first observation to interpreting its evidence, publishing knowledge and developing Java integrations. It is an editable MkDocs project. Start with the [handbook home](docs/index.md) or go directly to the [Java guide](docs/developers/java.md).
+The handbook introduces the scientific rationale for a semantic commons and takes readers into Modeler to make an observation. It covers working in digital twins, publishing knowledge and building Java integrations. The reference explains the languages, scopes and four operational services, including their public contracts, configuration and HTTP APIs. [Handbook home](docs/index.md) · [Digital twins](docs/digital-twins/index.md) · [Service reference](docs/reference/services/index.md) · [Java guide](docs/developers/java.md)
 
 ## Build and read locally
 

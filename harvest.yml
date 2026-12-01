@@ -1,11 +1,14 @@
 # Site-owned instructions for the agent. Edit these in the handbook project.
 # Appearance and published navigation live in mkdocs.yml.
 editorial:
+  landing: Explain why scientific contributions need shared meanings, show how a digital twin preserves evidence, then walk into Modeler and the first observation.
   audiences:
     - Scientists and modelers using k.LAB
     - Developers integrating with k.LAB, primarily in Java
   priorities:                         # Highest priority first
     - Help a newcomer make and interpret a first observation.
+    - Help users work in, inspect, share and return to digital twins.
+    - Maintain the language, scope and service reference immediately before Java developers.
     - Explain semantic modeling and using the IDE through concrete tasks.
     - Show how to discover and use authorities and components.
     - Give Java developers a working path from a client to an observation.
@@ -13,10 +16,14 @@ editorial:
   structure:
     - title: Get started
       covers: Identity, service readiness and the first observation in Modeler.
+    - title: Digital twins
+      covers: Choose or create a twin, select a subject and observer, inspect results, share and reopen the study.
     - title: Work with observations
       covers: Meaning, method selection, coverage, evidence, terminology and troubleshooting.
     - title: Model and publish
       covers: Projects, models, data resources, identities, applications and review.
+    - title: Reference
+      covers: Observable and project languages, scopes, and operational services with overviews, public APIs, configuration and HTTP contracts.
     - title: Java developers
       covers: Client setup, scoped observations, service components and authority providers.
   appearance:
@@ -29,6 +36,7 @@ sources:
   projects:                           # Names or shell globs of sibling Git checkouts
     - klab-services
     - klab-ide
+    - klab-languages
     - klab.authority.*
     - klab.component.*
     - klab.product                    # Maven plug-in used to package Java extensions
@@ -38,7 +46,34 @@ sources:
   exclude_directories: [target, build, dist, node_modules, .venv, venv, __pycache__]
   # Extra inputs to revisit when a cited API, example, figure or implementation changes.
   evidence:
+    klab-languages: ['*/src/org/integratedmodelling/languages/*.xtext', '*/src/org/integratedmodelling/languages/Generate*.mwe2']
     klab-services:
+      - '*/api/ServicesAPI.java'
+      - '*/api/services/KlabService.java'
+      - '*/api/services/ResourcesService.java'
+      - '*/api/services/Resolver.java'
+      - '*/api/scope/ServiceScope.java'
+      - '*/api/configuration/Setting.java'
+      - '*/api/knowledge/organization/ProjectStorage.java'
+      - '*/common/services/ServiceStartupOptions.java'
+      - '*/services/base/BaseService.java'
+      - '*/services/configuration/*Configuration.java'
+      - '*/application/controllers/KlabServiceController.java'
+      - '*/application/controllers/KlabJobController.java'
+      - '*/application/controllers/KlabAdminController.java'
+      - '*/application/security/ServiceSecurityConfiguration.java'
+      - '*/controllers/ResourceCRUDController.java'
+      - '*/controllers/ReasonerController.java'
+      - '*/controllers/ResolverController.java'
+      - '*/controllers/RuntimeServerController.java'
+      - '*/controllers/RuntimeTwinViewController.java'
+      - '*/services/resources/storage/WorkspaceManager.java'
+      - '*/services/resources/ResourcesProvider.java'
+      - '*/services/reasoner/ReasonerService.java'
+      - '*/services/resolver/ResolverService.java'
+      - '*/services/resolver/ResolutionCompiler.java'
+      - '*/services/runtime/RuntimeService.java'
+      - '*/modeler/DocumentTemplates.java'
       - pom.xml
       - klab.core.api/pom.xml
       - klab.core.common/pom.xml

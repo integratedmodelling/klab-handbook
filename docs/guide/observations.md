@@ -24,3 +24,5 @@ In the observation tree, select the subject **as context**. The context names th
 Using a particular model and asking for an observable express different intentions. Dragging a model asks the system to use that model. An observable request allows resolution to choose among compatible methods. Record which route you used when comparing results.
 
 If a quality request cannot start, confirm the subject is still selected. Editing the observer rectangle alone cannot supply the bearer of a quality. If the activity started but produced no result, read its diagnostics before submitting again. [Interpret the result](results.md) · [Diagnose a failed request](troubleshooting.md)
+
+Keep the twin and observation IDs with your study notes so you can return to the same result. [Continue working in the twin](../digital-twins/working.md) · [Choose how long to keep it](../digital-twins/lifetime.md)

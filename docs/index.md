@@ -1,16 +1,22 @@
 # k.LAB Handbook
 
-Suppose you need elevation across a study region. A dataset search starts with a list of files. In k.LAB you can start with the question itself. Specify the meaning of elevation in your project's vocabulary, identify the region and scale, and ask for an observation. k.LAB can discover suitable data and models, run the computation and keep the result with a record of how it was produced.
+Two teams studying the same watershed may each publish a map labelled *rainfall*. One map reports an average rate. The other records the amount accumulated during a storm. Both maps can be sound, yet using one in place of the other changes a water balance. To reuse either contribution, a scientist needs to know what it measures, over which area and time, and how the values were obtained.
 
-This first edition covers the k.LAB 1.0 services stack and the Modeler workbench. The observations you can make depend on your worldview, the knowledge available to your services and your access to it.
+**k.LAB starts with the scientific question.** A community maintains a shared vocabulary, called a *worldview*, for expressing quantities, subjects and their relationships. A contributor uses that vocabulary to say what a dataset or model can supply and under which conditions. These declarations guide computation. For a request about a particular watershed, k.LAB can find compatible sources, resolve their dependencies and record which method produced the answer.
+
+This is the rationale for a **semantic commons**. A hydrologist can contribute a water-balance model and a survey team can contribute measurements without either team having to redesign the other's workflow. Each can retain custody, licensing terms and attribution. Alternative methods can coexist. A reader can inspect which one was used and judge whether its assumptions fit the study. The **digital twin** is where the reader does that work. It holds the subjects being studied, observations about them, and the evidence and activities behind the results.
 
 ## Make an observation
 
-Begin by setting up your identity and checking the services. The first exercise takes you from a workspace asset to a result in a digital twin. You can use a subject and quality already available in your own project. [Set up Modeler](guide/setup.md) · [Make your first observation](guide/observations.md)
+1. **Open Modeler.** Sign in with your certificate and check the four services. In **Workspaces**, find a subject and a quality your project can supply, such as a study region and elevation. [Set up Modeler](guide/setup.md)
+2. **Choose the twin.** In **Digital Twins**, open or create a working twin. Check its name in the status bar. Submit the subject definition to the twin and select the resulting individual subject **as context**. [Choose a digital twin](digital-twins/index.md)
+3. **Observe and inspect.** Use the observable composer in the twin panel to request the quality. Follow **Activities**, then open the result under **Observations** and check its unit, extent and provenance. [Make your first observation](guide/observations.md)
 
 ## Understand a result
 
 A result carries a meaning, a context and a history. Use the Worldview explorer to understand the meaning, then use the twin to inspect the geometry, values, contributing activities and dataflow. [How k.LAB chooses a method](guide/resolution.md) · [Read a result and its provenance](guide/results.md) · [k.LAB terms in context](guide/glossary.md)
+
+Use the **Digital twins** chapter when you return to a study or share it with a colleague. The **Reference** explains what a declaration means, which scope a call requires, and which service owns the answer. [Work in a twin](digital-twins/working.md) · [Languages](reference/languages/index.md) · [Scopes](reference/scopes.md) · [Services](reference/services/index.md)
 
 ## Contribute data or knowledge
 
@@ -19,3 +25,5 @@ A resource describes what an adapter can read. A semantic model tells k.LAB what
 ## Develop with Java
 
 Build a client against the public Java contracts, submit a quality for a subject in an existing twin, or extend a service with a component. The client example includes its Maven project and source. [Set up a Java client](developers/java.md) · [Package a component](developers/components.md)
+
+The founding rationale, governance and architecture are described in the technical note on the commons. [Executable semantics for a knowledge commons](https://github.com/integratedmodelling/klab-services/blob/8737d5e1f7b5301bbaee8c6cdf8a1936a607116d/docs/KLAB.md)

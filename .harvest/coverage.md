@@ -8,8 +8,9 @@ The Git revisions below identify the source trees. [inventory.json](inventory.js
 
 | Source project | Branch | Git revision |
 | --- | --- | --- |
-| klab-services | develop | `9128043c590dc813eb52bf2db4dd57dfa966a202` |
+| klab-services | develop | `8737d5e1f7b5301bbaee8c6cdf8a1936a607116d` |
 | klab-ide | develop | `5f3838f53ed3e5eeff7a467e0f9779b34a9a2ca5` |
+| klab-languages | develop | `60ad63e36d2930bf5afea853271133a7ac83e2b8` |
 | klab.authority.land | main | `260567a0a5bcb25de76346a3081ae78a309d107d` |
 | klab.authority.pubchem | main | `5895be88b6c6157d5e25edc3dc7bb8147381c4d0` |
 | klab.authority.taxa | main | `0a00a33215ea6a739d2467b56947381ef878bf5f` |
@@ -44,6 +45,22 @@ The Git revisions below identify the source trees. [inventory.json](inventory.js
 | `docs/developers/components.md` | Generate a library, package the classified KAR and check discovery. Services `docs/COMPONENTS.md`, `docs/MAVEN.md`, `ComponentRegistry`, `ComponentIOLibrary`; archetype README, root POM, `archetype-metadata.xml`, generated POM and `ExampleLibrary`; generators `TerrainGenerators`; `klab.product/PackageComponentMojo` (default output and attached artifact). The two geospatial POMs identify the same artifact. |
 | `docs/developers/authorities.md` | Implement independent bindings and normalize identities. Services `api/services/Authority.java`, `docs/AUTHORITIES.md`, `docs/AUTHORITY_CODELISTS.md`; archetype `ExampleAuthority`; WRB README (“Bind the authority to a worldview”), `WRBAuthority`, `WRBAuthorityTest`, `WrbExpressionTest`; sibling Taxa and UN providers for release-scoped identities. |
 
+## Landing page, digital twins and reference expansion
+
+The expanded edition keeps the first-observation and results URLs and adds the following evidence to the page map. In each service directory, `index.md` covers the service's responsibilities and user workflow, `api.md` covers the public client contract, `configuration.md` covers configuration and `web-api.md` covers HTTP.
+
+| Page or page family under `docs/` | Evidence used for this edition |
+| --- | --- |
+| `index.md` | Services `docs/KLAB.md` (scientific interoperability, governance and the four services) and `docs/presentations/SEMANTIC_COMMONS.md` (question, context and evidence); IDE `docs/GETTING_STARTED.md` and `docs/DIGITAL_TWINS.md` for the first actions. |
+| `digital-twins/index.md`, `working.md`, `lifetime.md` and `guide/results.md` | IDE `docs/DIGITAL_TWINS.md` (creation form, focus, observer, activities and graph); services `docs/DIGITALTWINS.md`, `docs/PERSISTENT_TWINS.md`, `docs/PROVENANCE.md`, `Persistence`, `RuntimeTwinViewController` and the map and graph components. Distributed twin composition in `docs/DISTRIBUTED_TWINS.md` is a proposal. |
+| `reference/languages/index.md`, `observables.md`, `worldview.md`, `kim.md`, `strategies.md`, `kactors.md` | The five `klab-languages` Xtext grammars and generator registrations; observation `SYNTAX.md`; services `docs/OBSERVABLES.md`, `ONTOLOGY_LANGUAGE.md`, `KIM.md`, `EXPRESSIONS.md`, `OBSERVATION.md`, `AGENTS.md` and `DATAFLOW.md`. `ProjectStorage.ResourceType` and `DocumentTemplates` establish the behavior filename conventions. Language development notes on consequences and durations remain background for this introductory reference. |
+| `reference/scopes.md` | Services `docs/SCOPES.md`, the public service, user, session and context scope interfaces, `ClientUserScope`, `ClientSessionScope`, `ClientContextScope`, and the Runtime controller's context and session bindings. |
+| `reference/services/index.md` | Services `docs/SERVICES.md`, `docs/KLAB.md` (four operational services), `KlabService.Type`, `ServiceStartupOptions`, `BaseService.getConfigurationDirectory`, `Setting`, `ServicesAPI`, `KlabServiceController`, `KlabAdminController`, `KlabJobController` and `ServiceSecurityConfiguration`. OpenAPI availability is deployment-dependent. |
+| `reference/services/resources/` | `docs/RESOURCES.md`, `ResourcesService`, `ResourcesConfiguration`, `WorkspaceManager`, `ResourcesProvider`, `ResourceCRUDController` and `ServicesAPI.RESOURCES`. The catalog and full-asset contracts differ; access and supported projections depend on the caller and provider. |
+| `reference/services/reasoner/` | `docs/REASONING.md`, `docs/AUTHORITIES.md`, `Reasoner`, `ReasonerService`, `ReasonerConfiguration`, `Setting.RELOAD_WORLDVIEW`, `ReasonerController` and `ServicesAPI.REASONER`. |
+| `reference/services/resolver/` | `docs/RESOLUTION.md` (strategy search, ranking and coverage), `Resolver`, `ResolverConfiguration.rankingStrategy`, `ResolutionCompiler`, `ResolverService`, `ResolverController` and `ServicesAPI.RESOLVER`. The planning job returns a dataflow. |
+| `reference/services/runtime/` | `docs/DIGITALTWINS.md`, `docs/PERSISTENT_TWINS.md`, the API and implementation named `RuntimeService`, `RuntimeConfiguration`, idle settings and consumers, `RuntimeServerController`, `RuntimeTwinViewController` and `ServicesAPI.RUNTIME`. The scoped submission job returns an observation. |
+
 ## Illustration and source corrections
 
 The figure and editable drawing in `docs/media/` reproduce the services sources `docs/presentations/diagrams/semantic-observation-cycle.drawio.png` and `.drawio`. The adjacent license is the original services `LICENSE.txt`. The erosion study illustrates the observation cycle. It does not report a live measurement.
@@ -61,8 +78,16 @@ The component exercise generated unwanted starters when Maven chose an older arc
 
 ## Verification
 
+### Initial handbook
+
 MkDocs 1.6.1 built all 18 handbook pages with strict navigation, link and anchor checks. A second check followed local references in the generated HTML, verified anchors, downloads and the figure, and found all 18 pages in the search index. Desktop browser checks followed the first-observation route, searched for provenance and opened its figure. Mobile checks followed the chapter menu and checked the Java page at 390 px.
 
 The sample Maven project compiled on JDK 21 and ran its offline help command. A separate fixture compiled the twin-creation snippet and exercised the sample's actual submission method with a selected subject, retained geometry, a missing subject, an unresolved quality and an exceptional future. Six existing client and Modeler test suites passed all 26 tests using an isolated user profile, including certificate replacement, session creation, observer scope transport, observation-view transport, scope shutdown and Modeler submission.
 
 The documented component generation command produced only `ComponentPlugin.java` and `ExampleLibrary.java`. Maven verification packaged the example. Inspection of the component archive confirmed its plug-in entry point, extension index and library class. Its Maven classifier and type were checked against `PackageComponentMojo` and the registry's lookup code.
+
+### Expanded handbook
+
+The strict MkDocs build indexed all 45 pages. The rendered local links and anchors resolved, including the previous observation and results pages. Browser checks followed the home page into a twin, all sixteen service destinations, search and mobile navigation. The service web tables were checked against the owning Spring controller annotations and path constants; the revision-pinned external source paths resolved in their owning Git revisions.
+
+The installed Services language artifacts parsed the displayed worldview, k.IM, strategy and k.Actors documents and both observable declarations. Scientific evaluation still depends on the loaded worldview, data and user context. Requests to the four default local public status URLs timed out during this pass. The HTTP reference was verified against source; authenticated operations and live deployments were outside this check.
