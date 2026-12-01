@@ -1,0 +1,45 @@
+site_name: k.LAB Handbook
+site_description: Make and interpret scientific observations, publish semantic models and develop Java clients for k.LAB.
+use_directory_urls: false
+theme:
+  name: readthedocs
+  navigation_depth: 3
+  collapse_navigation: false
+extra_css:
+  - stylesheets/klab.css
+markdown_extensions:
+  - tables
+  - fenced_code
+  - toc:
+      permalink: true
+nav:
+  - Home: index.md
+  - Get started:
+      - Set up k.LAB Modeler: guide/setup.md
+      - Make your first observation: guide/observations.md
+  - Work with observations:
+      - Find the meaning you need: guide/meaning.md
+      - How k.LAB chooses a method: guide/resolution.md
+      - Read a result and its provenance: guide/results.md
+      - Diagnose a failed request: guide/troubleshooting.md
+      - k.LAB terms in context: guide/glossary.md
+  - Model and publish:
+      - Work in a project: modeling/projects.md
+      - Write a semantic model: modeling/models.md
+      - Import and publish a resource: modeling/resources.md
+      - Use an authority and its codelists: modeling/authorities.md
+      - Run behaviors and applications: modeling/behaviors.md
+      - Review a contribution: modeling/review.md
+  - Java developers:
+      - Set up a client project: developers/java.md
+      - Submit an observation: developers/observations.md
+      - Package a component: developers/components.md
+      - Implement an authority: developers/authorities.md
+exclude_docs: |
+  **/target/**
+validation:
+  nav:
+    omitted_files: warn
+  links:
+    anchors: warn
+    unrecognized_links: warn

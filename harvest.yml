@@ -1,0 +1,101 @@
+# Site-owned instructions for the agent. Edit these in the handbook project.
+# Appearance and published navigation live in mkdocs.yml.
+editorial:
+  audiences:
+    - Scientists and modelers using k.LAB
+    - Developers integrating with k.LAB, primarily in Java
+  priorities:                         # Highest priority first
+    - Help a newcomer make and interpret a first observation.
+    - Explain semantic modeling and using the IDE through concrete tasks.
+    - Show how to discover and use authorities and components.
+    - Give Java developers a working path from a client to an observation.
+  voice: Explain the scientific task first. Define k.LAB terms at first use.
+  structure:
+    - title: Get started
+      covers: Identity, service readiness and the first observation in Modeler.
+    - title: Work with observations
+      covers: Meaning, method selection, coverage, evidence, terminology and troubleshooting.
+    - title: Model and publish
+      covers: Projects, models, data resources, identities, applications and review.
+    - title: Java developers
+      covers: Client setup, scoped observations, service components and authority providers.
+  appearance:
+    - Keep a persistent chapter index and make links, tables and code readable on a narrow screen.
+    - Use a quiet forest-green accent and preserve enough contrast for field and office reading.
+  omit:
+    - Internal engineering handoffs and unshipped proposals
+
+sources:
+  projects:                           # Names or shell globs of sibling Git checkouts
+    - klab-services
+    - klab-ide
+    - klab.authority.*
+    - klab.component.*
+    - klab.product                    # Maven plug-in used to package Java extensions
+  exclude_projects: []                # For example, a local duplicate checkout
+  documents: ['*.md', '*.markdown', '*.adoc', '*.asciidoc', '*.rst', 'README*', '*/README*', 'docs/*.txt', '*/docs/*.txt']
+  exclude_paths: ['AGENTS.md', '.github/*', '.agents/*', '.claude/*', '.codex/*', '.impeccable/*', 'site/*']
+  exclude_directories: [target, build, dist, node_modules, .venv, venv, __pycache__]
+  # Extra inputs to revisit when a cited API, example, figure or implementation changes.
+  evidence:
+    klab-services:
+      - pom.xml
+      - klab.core.api/pom.xml
+      - klab.core.common/pom.xml
+      - '*/CommonConfiguration.java'
+      - '*/client/engine/EngineImpl.java'
+      - '*/client/scope/Client*Scope.java'
+      - '*/client/scope/ClientScopeManager.java'
+      - '*/client/digitaltwin/ClientKnowledgeGraph.java'
+      - '*/client/RuntimeClient.java'
+      - '*/api/scope/Scope.java'
+      - '*/api/scope/UserScope.java'
+      - '*/api/scope/SessionScope.java'
+      - '*/api/scope/ContextScope.java'
+      - '*/api/scope/Persistence.java'
+      - '*/api/authentication/ResourcePrivileges.java'
+      - '*/api/digitaltwin/DigitalTwin.java'
+      - '*/api/knowledge/observation/Observation.java'
+      - '*/api/knowledge/observation/impl/ObservationBuilderImpl.java'
+      - '*/api/knowledge/Observable.java'
+      - '*/api/services/Authority.java'
+      - '*/api/services/Reasoner.java'
+      - '*/api/services/RuntimeService.java'
+      - '*/ModelerImpl.java'
+      - '*/ComponentRegistry.java'
+      - '*/ComponentIOLibrary.java'
+      - '*/ObservableSubmission.java'
+      - '*/ObservableSubmissionTest.java'
+      - '*/ClientScopeCreationTest.java'
+      - '*/ObserverScopeTransportTest.java'
+      - '*/ObservationViewExportTransportTest.java'
+      - '*/CertificateAuthenticationTest.java'
+      - '*/ClientScopeShutdownTest.java'
+      - '*/webui/twin/RuntimeTwinMap.vue'
+      - '*/webui/twin/TwinGraphView.vue'
+      - docs/presentations/diagrams/semantic-observation-cycle.drawio
+      - docs/presentations/diagrams/semantic-observation-cycle.drawio.png
+      - LICENSE.txt
+    klab-ide:
+      - '*/KlabIDEController.java'
+      - '*/ObserverScopeIdentityTest.java'
+    klab.authority.land: ['*/LandAuthority.java', '*/LandAuthorityTest.java', '*/CatalogEntryIdentityTest.java']
+    klab.authority.pubchem: ['*/PubChemAuthority.java', '*/PubChemAuthorityTest.java']
+    klab.authority.taxa: ['*/TaxaAuthority.java', '*/TaxaAuthorityTest.java']
+    klab.authority.un: ['*/UnAuthority.java', '*/UnAuthorityTest.java']
+    klab.authority.wrb: ['*/WRBAuthority.java', '*/WRBAuthorityTest.java', '*/WrbExpressionTest.java']
+    klab.component.archetype: [pom.xml, '*/archetype-metadata.xml', '*/archetype-resources/pom.xml', '*/ExampleLibrary.java', '*/ExampleAuthority.java']
+    klab.component.generators: [pom.xml, '*/TerrainGenerators.java', '*/RandomGeneratorAdapter.java', '*/RandomGeneratorAdapterTest.java']
+    klab.component.geospatial: [pom.xml, '*/RasterAdapter.java', '*/GeoTiffImporter.java', '*/GeodataIO.java', '*/WFSAdapter.java', '*/WCSAdapter.java', '*/StacAdapter.java', '*/StacEngine.java']
+    klab.component.geospatial.dioporco: [pom.xml, '*/GeospatialPlugin.java', '*/RasterAdapter.java']
+    klab.product: [pom.xml, '*/PackageComponentMojo.java']
+
+python:
+  mode: deferred                      # Change to integrated after the client lands
+  project: klab-services
+  source_ref: refs/remotes/origin/feat/python-final-candidate-acceptance
+  directory: python-client            # Relative to the repository, or . for the entire tree
+  related_documents: ['docs/PYTHON_CLIENT_*.md']
+  target_ref: refs/remotes/origin/develop
+  integration_commit: null            # Full SHA of the landing commit on the target
+  evidence: ['*.py', '*.ipynb', 'pyproject.toml', '*/pyproject.toml', 'setup.cfg', '*/setup.cfg']

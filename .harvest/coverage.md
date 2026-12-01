@@ -1,0 +1,68 @@
+# First edition source record
+
+Reviewed on 1 December 2026 for scientists, modelers and Java developers working with the k.LAB 1.0 stack. The first exercise uses a subject and an available quality chosen from the reader's own project. It assumes access to an operational stack and an appropriate worldview. The rainfall and water-balance listings are language examples with deployment-specific terms and resource identifiers.
+
+## Checkouts and reproducibility
+
+The Git revisions below identify the source trees. [inventory.json](inventory.json) records the SHA-256 of every reviewed file as read from its worktree, including local documentation corrections. A later checkout of the same commit can differ from those bytes. For any table row below, look up the named project and path in the inventory to retrieve the precise edition of its evidence. Paths under `docs/` in the first column are relative to the handbook repository. In the evidence column, `services` denotes `klab-services`, and `IDE` denotes `klab-ide`. Symbol names identify the corresponding tracked source file.
+
+| Source project | Branch | Git revision |
+| --- | --- | --- |
+| klab-services | develop | `9128043c590dc813eb52bf2db4dd57dfa966a202` |
+| klab-ide | develop | `5f3838f53ed3e5eeff7a467e0f9779b34a9a2ca5` |
+| klab.authority.land | main | `260567a0a5bcb25de76346a3081ae78a309d107d` |
+| klab.authority.pubchem | main | `5895be88b6c6157d5e25edc3dc7bb8147381c4d0` |
+| klab.authority.taxa | main | `0a00a33215ea6a739d2467b56947381ef878bf5f` |
+| klab.authority.un | main | `7a5c022fb189c9c9ff410f7b57c4df2a810e149f` |
+| klab.authority.wrb | main | `a273cc8e8ecb79839eafc450b1a06da6102c4f45` |
+| klab.component.archetype | main | `c8d7086e41a1fd03559960baf27ef834eb39840f` |
+| klab.component.generators | master | `eddb246bfbd017da81892008a5d2e8ee12f8ba6b` |
+| klab.component.geospatial | main | `8693296fa6a9ad68add6a363f2db55896b198168` |
+| klab.component.geospatial.dioporco | master | `9a410bc1582380102d8d0ca08a247bca64d0e8e1` |
+| klab.product | develop | `0c80acb1f16a1d405f888cf99286d6e365293559` |
+
+## Page map
+
+| Handbook page | Reader task and owning evidence |
+| --- | --- |
+| `docs/index.md` | Formulate a scientific question. Services `docs/KLAB.md` (“Introduction”), `docs/SEMANTIC_MODELING.md` (“Meaning as the key to knowledge”) and IDE `docs/GETTING_STARTED.md`. |
+| `docs/guide/setup.md` | Install Modeler, import a named certificate, select a distribution and open a project. IDE `docs/GETTING_STARTED.md` (identity), `docs/SERVICES.md` (local distributions), `docs/PROJECT.md`; services `CertificateAuthenticationTest` and `docs/SERVICES.md`. The installer responded with HTTP 200 and the Hub required authentication when checked. |
+| `docs/guide/observations.md` | Select a twin, observer and individual context, preview geometry and submit. IDE `docs/DIGITAL_TWINS.md` (“Context, observer, and geometry”), `docs/SEMANTIC_COMPOSER.md`, `KlabIDEController`; services `ObservableSubmission`, `ObservableSubmissionTest`, `docs/OBSERVERS.md`. |
+| `docs/guide/meaning.md` | Read relationships, choose a declared observable and recognize a missing identity. IDE `docs/WORLDVIEW.md`, `docs/SEMANTIC_COMPOSER.md`; services `docs/OBSERVABLES.md`, `docs/IDENTITY_REQUIREMENTS.md`. |
+| `docs/guide/resolution.md` | Explain why two requests can choose different methods or have partial coverage. Services `docs/RESOLUTION.md` (“Model ranking”, “Coverage and references”), `docs/OBSERVATION.md` (“Geometry and Scale contract”), `docs/GRID_COVERAGE.md` (cell centres and missing data). |
+| `docs/guide/results.md` | Inspect a value, graph, activity and persistence policy. IDE `docs/DIGITAL_TWINS.md`; services `docs/DATAFLOW.md`, `docs/PROVENANCE.md`, `docs/PERSISTENT_TWINS.md`, `RuntimeTwinMap.vue`, `TwinGraphView.vue` and `Persistence`. Figure details below. |
+| `docs/guide/troubleshooting.md` | Locate a failure at authentication, discovery, submission, resolution or display. IDE `docs/TROUBLESHOOTING.md`, `docs/REMOTE_LOGS.md`, `docs/SERVICES.md`; services `docs/OBSERVATION.md`, `docs/RESOLUTION.md`. Deployment-specific logs and user credentials stay at the source. |
+| `docs/guide/glossary.md` | Distinguish the question from its result, bearer, extent and origin. IDE `docs/GLOSSARY.md`; services `docs/OBSERVATION.md`, `docs/RESOLUTION.md`, `docs/PROVENANCE.md`. |
+| `docs/modeling/projects.md` | Edit and validate knowledge, inspect user-visible diagnostics, synchronize and check publication. IDE `docs/PROJECT.md` (“Understand validation”, “Work with Git”); services `docs/RESOURCES.md`, `docs/ADMISSION.md`. |
+| `docs/modeling/models.md` | Connect data to a meaning, name computation inputs and align a grid. Services `docs/KIM.md` (namespace, resource and water-balance model examples), `docs/SEMANTIC_MODELING.md`, `docs/GRID_ALIGNMENT.md` (“Installation, IDE and API”); IDE `docs/DIGITAL_TWINS.md`. |
+| `docs/modeling/resources.md` | Create, validate, version and publish a description. IDE `docs/RESOURCES.md` (“Create or import”, “Publish a local resource”); services `docs/RESOURCES.md`; geospatial `WCSAdapter`, `WFSAdapter.encode`, `StacAdapter`, `StacEngine`; generators `TerrainGenerators` and `RandomGeneratorAdapter`. |
+| `docs/modeling/authorities.md` | Choose a canonical identity and retain its binding and edition. Services `docs/AUTHORITIES.md`, `docs/AUTHORITY_CODELISTS.md`; IDE `docs/WORLDVIEW.md`, `docs/RESOURCES.md`; the five provider READMEs and their implementation/tests. LAND `docs/ENTRY_IDENTITIES.md`, `docs/MEDIATION.md`, `docs/landcover/`; UN `docs/IMPLEMENTATION.md`; WRB `docs/REFERENCE.md`. |
+| `docs/modeling/behaviors.md` | Launch a local k.Actors behavior or project application, save and synchronize a mirror. IDE `docs/BEHAVIORS.md`, `docs/APPLICATIONS.md` (“Save and rerun changes”); services `docs/AGENTS_REFERENCE.md`. |
+| `docs/modeling/review.md` | Find assigned work, substantiate a decision and check acceptance. IDE `docs/WORKFLOWS.md`, `docs/PROPOSAL_REVIEW.md`; services `docs/WORKFLOWS.md` (“Participants and authorization”), `docs/ONTOLOGY_REVIEW_REVIEWING.md`, `docs/workflows/PROPOSAL_REVIEW_CONTRACT.md`. |
+| `docs/developers/java.md` | Select matching artifacts and initialize an application-owned Engine. Services root, API and common POMs; `docs/MAVEN.md`, `docs/SCOPES.md`, `CommonConfiguration`, `EngineImpl.authenticate/boot/shutdown`, `UserScope`. |
+| `docs/developers/observations.md` and `docs/examples/observation-client/` | List accessible twins, reconnect to a saved configuration, scope a quality, submit and inspect the future. Services `RuntimeClient`, `ClientUserScope.connect`, `ClientSessionScope.createContext`, `ContextScope.within`, `ClientContextScope.close`, `ObservationBuilderImpl`, `DigitalTwin.Configuration`, `ResourcePrivileges`, `Persistence`, `ModelerImpl`, `ObservableSubmission`; the client scope, transport and Modeler tests listed in the inventory. |
+| `docs/developers/components.md` | Generate a library, package the classified KAR and check discovery. Services `docs/COMPONENTS.md`, `docs/MAVEN.md`, `ComponentRegistry`, `ComponentIOLibrary`; archetype README, root POM, `archetype-metadata.xml`, generated POM and `ExampleLibrary`; generators `TerrainGenerators`; `klab.product/PackageComponentMojo` (default output and attached artifact). The two geospatial POMs identify the same artifact. |
+| `docs/developers/authorities.md` | Implement independent bindings and normalize identities. Services `api/services/Authority.java`, `docs/AUTHORITIES.md`, `docs/AUTHORITY_CODELISTS.md`; archetype `ExampleAuthority`; WRB README (“Bind the authority to a worldview”), `WRBAuthority`, `WRBAuthorityTest`, `WrbExpressionTest`; sibling Taxa and UN providers for release-scoped identities. |
+
+## Illustration and source corrections
+
+The figure and editable drawing in `docs/media/` reproduce the services sources `docs/presentations/diagrams/semantic-observation-cycle.drawio.png` and `.drawio`. The adjacent license is the original services `LICENSE.txt`. The erosion study illustrates the observation cycle. It does not report a live measurement.
+
+The canonical geospatial README now identifies its own repository and snapshot artifacts. Its WFS entry describes the incomplete encoder verified in `WFSAdapter.java`. The alternate checkout's README now identifies the geospatial artifact and upstream repository. Their corrected README digests begin `6451dd2adddb22da` and `aac01dc4cadd13cb` respectively. The two checkouts were reviewed separately. The public handbook uses the canonical implementation to describe supported operations.
+
+The component exercise generated unwanted starters when Maven chose an older archetype generator. Pinning the 3.4.1 generator honored every inclusion flag. The example also revealed that the packaging plug-in writes a JAR to `target/` and attaches it as a classified Maven KAR. The services Maven guide, component archetype README and product plug-in README carry the corresponding corrections. The plug-in checkout is an explicit additional source for future editions.
+
+## Scope of this edition
+
+- User workflows take priority over service internals. Resolver profiling, classifier recovery, admission proofs, OWL translation audits, proposed extensions, storage benchmarks and Spark pilots remain in the services repository. The handbook carries forward the user-visible distinctions they establish, including coverage, missing values and durable results.
+- The IDE's developer history, engineering notes and implementation handoffs remain background evidence. User guides and current public contracts govern the published workflow. LAND drafts and integration proposals are historical context for the implemented bindings and catalog behavior.
+- Both obsolete documentation sites are excluded. This edition becomes the baseline for subsequent reviews. The Python candidate is deferred until a verified landing in `develop`. Candidate content is outside the public file tree, navigation and search.
+- The Java example uses an existing subject and a service ID supplied by the reader. A live authenticated observation and deployment-specific scientific values require a user's authorized twin, installed knowledge and matching services. The edition's local checks cover compilation, request scope and returned failures. They do not establish remote service availability.
+
+## Verification
+
+MkDocs 1.6.1 built all 18 handbook pages with strict navigation, link and anchor checks. A second check followed local references in the generated HTML, verified anchors, downloads and the figure, and found all 18 pages in the search index. Desktop browser checks followed the first-observation route, searched for provenance and opened its figure. Mobile checks followed the chapter menu and checked the Java page at 390 px.
+
+The sample Maven project compiled on JDK 21 and ran its offline help command. A separate fixture compiled the twin-creation snippet and exercised the sample's actual submission method with a selected subject, retained geometry, a missing subject, an unresolved quality and an exceptional future. Six existing client and Modeler test suites passed all 26 tests using an isolated user profile, including certificate replacement, session creation, observer scope transport, observation-view transport, scope shutdown and Modeler submission.
+
+The documented component generation command produced only `ComponentPlugin.java` and `ExampleLibrary.java`. Maven verification packaged the example. Inspection of the component archive confirmed its plug-in entry point, extension index and library class. Its Maven classifier and type were checked against `PackageComponentMojo` and the registry's lookup code.

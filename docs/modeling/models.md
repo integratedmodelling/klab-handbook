@@ -1,0 +1,43 @@
+# Write a semantic model
+
+A model explains how to obtain an observable under stated conditions. Start with the scientific question. Identify the bearer of the quantity, the intended unit, the spatial and temporal support, and a source or method that can actually produce it. This lets someone request the meaning without having to know your dataset's address.
+
+## Expose a resource through k.IM
+
+The following teaching example associates a rainfall resource with an observable in millimetres. Replace the illustrative resource URN and ontology term with a published resource and a declaration accessible in your worldview.
+
+```text
+namespace examples.hydrology
+  using imod, earth, hydrology
+  version 1.0
+;
+
+model public.data:hydrology:climate:rainfall
+  as hydrology:RainfallVolume in mm
+;
+```
+
+The left side of the model identifies the source. The `as` clause states the meaning and unit offered to resolution. Check that the definition of the quantity and its time support match the source, particularly when a file contains an accumulated amount and the intended observable is a rate. A new label cannot correct that mismatch.
+
+## Declare a computation's inputs
+
+A model can also request its dependencies by meaning. This example follows the water-balance declaration in the services language guide.
+
+```text
+model hydrology:WaterBalance
+  observing
+    hydrology:PrecipitationVolume named precipitation,
+    hydrology:EvapotranspirationVolume named evapotranspiration
+  do [precipitation - evapotranspiration]
+;
+```
+
+The names in the expression are local to the model. The two observable declarations let the Resolver look for methods or observations that supply the inputs in the same context. Confirm compatible quantities, units, coverage and time intervals before interpreting the difference. A custom function called from an expression must also be available on the executing stack.
+
+## Align repeated spatial observations
+
+When several areal results must share a lattice, a project can define a named grid. The grid declares a working projection, an anchor point and a positive cell span. For a projected CRS the anchor coordinates must be expressed in that CRS. Install the grid definition in the twin before requesting the observations that should use it. It applies to new areal observations and preserves their original shape coverage. Previously computed observations retain their geometry.
+
+## Verify the contribution
+
+Save the namespace and resolve its diagnostics. Use a known subject in a twin with coverage for the resource or dependencies. Drag the model onto the twin panel to exercise that model specifically. Inspect the result's units, extent, activity and dataflow. Then request the observable through the composer to see whether it is discoverable in the intended context. Record which project, source version, area and time you used. [Project validation](projects.md#edit-validate-and-publish) · [Read the evidence](../guide/results.md)
