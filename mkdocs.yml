@@ -1,4 +1,5 @@
 site_name: k.LAB Handbook
+site_url: !ENV [HANDBOOK_SITE_URL, 'https://integratedmodelling.github.io/klab-handbook/']
 site_description: Make and interpret scientific observations, publish semantic models and develop Java clients for k.LAB.
 use_directory_urls: false
 theme:
