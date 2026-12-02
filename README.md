@@ -16,7 +16,7 @@ Open the local address printed by MkDocs for search and live preview. The build 
 
 ## Maintain the edition
 
-Keep the stack checkouts and the `klab-documentation-harvester` skill repository alongside this repository. Invoke the skill on this checkout for subsequent editions. Tell it which readers or tasks to prioritize, and whether a particular change needs an upstream documentation correction.
+Keep the stack checkouts and the `klab-documentation-harvester` skill repository alongside this repository. Invoke the skill on this checkout for subsequent editions. Tell it which readers or tasks to prioritize, and whether a particular change needs an upstream documentation correction. [Get the harvester skill](https://github.com/integratedmodelling/klab-documentation-harvester)
 
 - Edit [harvest.yml](harvest.yml) to change reader priorities, the chapter outline, visual directions or the list of source projects.
 - Edit [mkdocs.yml](mkdocs.yml) for the actual navigation, theme and Markdown options. [klab.css](docs/stylesheets/klab.css) controls colors, typography and layout.
