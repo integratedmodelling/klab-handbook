@@ -8,8 +8,8 @@ The Git revisions below identify the source trees. [inventory.json](inventory.js
 
 | Source project | Branch | Git revision |
 | --- | --- | --- |
-| klab-services | develop | `8737d5e1f7b5301bbaee8c6cdf8a1936a607116d` |
-| klab-ide | develop | `5f3838f53ed3e5eeff7a467e0f9779b34a9a2ca5` |
+| klab-services | develop | `6b39d6914fd9665caa0348a1a755feb074e2a299` |
+| klab-ide | develop | `3152c43786575c554808f0d4066043b41609afda` |
 | klab-languages | develop | `60ad63e36d2930bf5afea853271133a7ac83e2b8` |
 | klab.authority.land | main | `260567a0a5bcb25de76346a3081ae78a309d107d` |
 | klab.authority.pubchem | main | `5895be88b6c6157d5e25edc3dc7bb8147381c4d0` |
@@ -23,6 +23,22 @@ The Git revisions below identify the source trees. [inventory.json](inventory.js
 | klab.product | develop | `0c80acb1f16a1d405f888cf99286d6e365293559` |
 
 ## Page map
+
+The 2 December 2026 model-clause revision updates `modeling/models.md` and
+`reference/languages/kim.md`. The grammar at `klab-languages` commit
+`60ad63e` supplies the accepted spellings. The working-tree revisions to
+`ModelSyntaxImpl`, `LanguageAdapter`, `ModelActionValidation` and
+`DocumentSemanticValidator` supply the parser and validation evidence.
+`ObservableSyntaxImpl.codeName`, `SemanticSyntax.ConceptData.codeName` and
+`GroovyProcessor` establish the naming rules. `ProcessModelBindings`,
+`DataflowCompiler`, `ScalarComputationGroovy` and the occurrence guide
+establish the execution boundary. The parser and namespace validator checked
+nine model declarations from the guides and starter. The Groovy expression
+processor evaluated all five water-balance listings with the two sets of
+inputs in the worked example, yielding 7 and 2 for both naming conventions.
+Hydrology terms and rates are teaching fixtures. The remaining change to the
+Services README links to the published handbook. The corresponding source guides are `KIM.md`, `OBSERVABLES.md`,
+`EXPRESSIONS.md` and `OCCURRENCE.md` in the Services checkout.
 
 | Handbook page | Reader task and owning evidence |
 | --- | --- |

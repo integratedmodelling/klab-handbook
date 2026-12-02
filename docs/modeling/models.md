@@ -28,11 +28,22 @@ model hydrology:WaterBalance
   observing
     hydrology:PrecipitationVolume named precipitation,
     hydrology:EvapotranspirationVolume named evapotranspiration
-  do [precipitation - evapotranspiration]
+  set to [precipitation - evapotranspiration]
 ;
 ```
 
-The names in the expression are local to the model. The two observable declarations let the Resolver look for methods or observations that supply the inputs in the same context. Confirm compatible quantities, units, coverage and time intervals before interpreting the difference. A custom function called from an expression must also be available on the executing stack.
+`set to` writes the first output, here water balance. The expression reads the two inputs at each covered position. If two cells receive 10 and 4 units of precipitation and lose 3 and 2 units to evapotranspiration, their balances are 7 and 2. Compare quantities in the same volume unit, over the same area and time interval.
+
+`named precipitation` gives the first input a short local name. To write the same model without any aliases, use the code names derived from the simple concept names.
+
+```text
+model hydrology:WaterBalance
+  observing hydrology:PrecipitationVolume, hydrology:EvapotranspirationVolume
+  set water_balance to [precipitation_volume - evapotranspiration_volume]
+;
+```
+
+`water_balance` explicitly selects the same first output. The Resolver uses the full observable declarations to find both inputs. Local names are how your formula refers to the resulting observations. [Action targets, process effects and change rates](../reference/languages/kim.md#choose-a-model-action)
 
 ## Align repeated spatial observations
 

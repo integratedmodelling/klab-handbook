@@ -48,8 +48,28 @@ sources:
   # Extra inputs to revisit when a cited API, example, figure or implementation changes.
   evidence:
     imod: [src/imod.kwv, src/earth.kwv]
-    klab-languages: ['*/src/org/integratedmodelling/languages/*.xtext', '*/src/org/integratedmodelling/languages/Generate*.mwe2']
+    klab-languages:
+      - '*/src/org/integratedmodelling/languages/*.xtext'
+      - '*/src/org/integratedmodelling/languages/Generate*.mwe2'
+      - '*/languages/ModelSyntaxImpl.java'
+      - '*/languages/api/ModelSyntax.java'
+      - '*/languages/ObservableSyntaxImpl.java'
+      - '*/languages/SemanticSyntaxImpl.java'
+      - '*/languages/api/SemanticSyntax.java'
     klab-services:
+      - 'llm/resources.json'
+      - '*/api/lang/Contextualizable.java'
+      - '*/api/lang/kim/KimObservable.java'
+      - '*/language/ModelActionLanguageTest.java'
+      - '*/language/ModelActionValidation.java'
+      - '*/language/ModelValidationGate.java'
+      - '*/language/LanguageAdapter.java'
+      - '*/computation/GroovyProcessor.java'
+      - '*/computation/ScalarComputationGroovy.java'
+      - '*/owl/ProcessContextualizationSemanticValidationTest.java'
+      - '*/resolver/DataflowCompiler.java'
+      - '*/resolver/ProcessModelBindings.java'
+      - '*/reasoner/internal/DocumentSemanticValidator.java'
       - '*/api/ServicesAPI.java'
       - '*/api/services/KlabService.java'
       - '*/api/services/ResourcesService.java'
