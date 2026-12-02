@@ -1,6 +1,14 @@
 {
   "editorial_sha256": "80e5c750181d63831faf13343a6b598e972bbf994acf728b63b87e70b7db0e1c",
   "sources": {
+    "imod": {
+      "files": {
+        "README.md": "4e92af0ba306be0fc3a817bdbbb36d6de250a9f705e91730de34eb273b7af591",
+        "src/earth.kwv": "5ad76d9edd72db21237093b88755ef3590330987cffb9a873427c0d494cbab10",
+        "src/imod.kwv": "bdc2aba30f0f0f341a7cb34f4f6244b2458a05ccfa60540ff67c509d4632d9f8"
+      },
+      "kind": "worktree-sha256"
+    },
     "klab-ide": {
       "files": {
         "DESIGN.md": "6fc48f6016a8e4d2e7cefaa6dee9df82b1ccdcca446a5d94a7ba550c0566fd1e",
@@ -127,13 +135,13 @@
         "docs/MODEL_DEPENDENCY_VALIDATION.md": "727c16027f6cc43ffc042340157aea33e228d8da5359a9e0536e64ba28245b4f",
         "docs/MODEL_DISCOVERY.md": "40361d82d88512839b783b6508232af8cc92f4e4b347be5ff2ad167fb4070a80",
         "docs/MONOTONE_ATTRIBUTE_REFINEMENT.md": "5cf8f098fc0b0c3485a78feaa445804f1c63531f4e42e1714279c02d3b84d92b",
-        "docs/OBSERVABLES.md": "6c5213bc64252e32db729127305505af9b2769e74ec236357b8451eb8b60f2f4",
+        "docs/OBSERVABLES.md": "ab65a46dab7ec32768f92483bdce14d8b872c67421344d47fb598fd339ca553a",
         "docs/OBSERVATION.md": "61f6aacd4ef55ab79b1e04111c33a7c3b873ca0de5ab6ab8b649caf580ab0e2b",
         "docs/OBSERVATION_STRATEGIES_EXAMPLE.md": "0e4372afa883ca06e93cab9c17b583e52275718560e2370f3c47de02c7dac9a4",
         "docs/OBSERVERS.md": "ce318c49414baec5a22bb0784e1925a01e233a8bdae892a0f994caff26d8829c",
         "docs/OCCURRENCE.md": "899bb470f5d02e9a2270a53ebf16b2261951ad2a1e1b6675067541f45c680646",
         "docs/ODO_IM.md": "cf98b1967dbd23815996da2759979d75453265bc3c56f44d7bd0d13eeae75cb2",
-        "docs/ONTOLOGY_LANGUAGE.md": "119e4ec117b895c538ef50a9a3e65938dc73af8c622443353d303e33eea4bcda",
+        "docs/ONTOLOGY_LANGUAGE.md": "107b49271c2bb0c1f31dc4a7404f3dbeae478e8998cb6b01aa92ac4b44b7a592",
         "docs/ONTOLOGY_REVIEW_BEHAVIOR_DESIGN.md": "1f9ada788cfbe85506e41db3f515efcf2a6328ddaa09dc1ae8d0ba0f984de6e7",
         "docs/ONTOLOGY_REVIEW_EDITING.md": "8deaf2ce50e00b6262e98f1385124d6eadf9fc2a63d014a41c8555161d494fb8",
         "docs/ONTOLOGY_REVIEW_LAND_AGRICULTURE.md": "f750a5a3062c809017be1f1d13e4971d7a43d41ff283d311cf510a7b61ea7e94",
@@ -267,8 +275,8 @@
         "klab.services.runtime/src/test/resources/consequences/configurations-dependent/README.txt": "f0fbf17b7d3eccb1206c32175b0a7b952d33d3252a8b7e3c2bb227edcbaa5352",
         "klab.services.runtime/src/test/resources/consequences/roles-minimal/README.txt": "a7c05be7e5893bee9b9844360b4d1f1cfaa0d309924fc7538e082372eb7022a3",
         "klab.services.runtime/src/test/resources/consequences/roles/README.txt": "6bdeed870817d0202d35cb23dc22cbce1b2558eef7c0de2d28fffe0c515594f9",
-        "llm/DOMAIN_CONTEXT_PACK.md": "83457041e2500071b89080122ae724401e22b88d857d51a782cd2f52ac18ad9a",
-        "llm/README.md": "b1c13ec3b5cc83434cb63c55801341dee44a676548fc4a0db4724bae14f31bae",
+        "llm/DOMAIN_CONTEXT_PACK.md": "b8dea972e4922a16b03c7701b738c6419298c602b96e701edc4df8d8463bd97b",
+        "llm/README.md": "ab118548476f9617fad80504f87adde7a5504a68ab1133130186c5b682e2309b",
         "notes/AMQPChannel.md": "829fe919d5d6964fb72f24b73968cc2a7171d11bfa43f8c52357abaf507b2abf",
         "notes/MESSAGING.md": "231ddae4df5c49e935a9f4ba883d884c7c8834774fd6a057b66cbb0acaf2ba37",
         "notes/authority-lexical-family.md": "43204d68a293cb86fb3dca447c2d7aa1bb2747a4cd870aa7d752e0373583d482",

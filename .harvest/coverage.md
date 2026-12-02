@@ -63,6 +63,8 @@ The expanded edition keeps the first-observation and results URLs and adds the f
 
 ## Illustration and source corrections
 
+The 2 December 2026 revision to `reference/languages/worldview.md` traces the implicit process type to `Process` in `imod/src/imod.kwv` and the temperature bearer to `WaterBody` in `imod/src/earth.kwv`, both at `7670bbf596d455f2733ebf28b446c7bf26e8f5d2`. The services ontology and observables guides and §7.4 of the LLM domain context pack distinguish a keyword's root binding from a narrower parent and a bearer-qualified expression. The edition inventory tracks both worldview files. Hydrology names in this example are illustrative.
+
 The figure and editable drawing in `docs/media/` reproduce the services sources `docs/presentations/diagrams/semantic-observation-cycle.drawio.png` and `.drawio`. The adjacent license is the original services `LICENSE.txt`. The erosion study illustrates the observation cycle. It does not report a live measurement.
 
 The canonical geospatial README now identifies its own repository and snapshot artifacts. Its WFS entry describes the incomplete encoder verified in `WFSAdapter.java`. The alternate checkout's README now identifies the geospatial artifact and upstream repository. Their corrected README digests begin `6451dd2adddb22da` and `aac01dc4cadd13cb` respectively. The two checkouts were reviewed separately. The public handbook uses the canonical implementation to describe supported operations.
@@ -91,3 +93,5 @@ The documented component generation command produced only `ComponentPlugin.java`
 The strict MkDocs build indexed all 45 pages. The rendered local links and anchors resolved, including the previous observation and results pages. Browser checks followed the home page into a twin, all sixteen service destinations, search and mobile navigation. The service web tables were checked against the owning Spring controller annotations and path constants; the revision-pinned external source paths resolved in their owning Git revisions.
 
 The installed Services language artifacts parsed the displayed worldview, k.IM, strategy and k.Actors documents and both observable declarations. Scientific evaluation still depends on the loaded worldview, data and user context. Requests to the four default local public status URLs timed out during this pass. The HTTP reference was verified against source; authenticated operations and live deployments were outside this check.
+
+On 2 December 2026 the worldview parser accepted the revised hydrology example. An isolated Reasoner resolved `imod:Process` to `odo:Process` and entailed that both a keyword-only process and a process explicitly naming that alias are subclasses of the same core process. It also entailed that Runoff specializes WaterFlow in the example. The handbook and a freshly initialized harvester site both built in MkDocs strict mode.

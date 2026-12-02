@@ -37,6 +37,7 @@ sources:
     - klab-services
     - klab-ide
     - klab-languages
+    - imod                            # Root-domain bindings used in the worldview examples
     - klab.authority.*
     - klab.component.*
     - klab.product                    # Maven plug-in used to package Java extensions
@@ -46,6 +47,7 @@ sources:
   exclude_directories: [target, build, dist, node_modules, .venv, venv, __pycache__]
   # Extra inputs to revisit when a cited API, example, figure or implementation changes.
   evidence:
+    imod: [src/imod.kwv, src/earth.kwv]
     klab-languages: ['*/src/org/integratedmodelling/languages/*.xtext', '*/src/org/integratedmodelling/languages/Generate*.mwe2']
     klab-services:
       - '*/api/ServicesAPI.java'
