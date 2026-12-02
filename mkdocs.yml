@@ -21,6 +21,7 @@ nav:
   - Digital twins:
       - Choose or create a twin: digital-twins/index.md
       - Work in a twin: digital-twins/working.md
+      - Agent-based modeling: digital-twins/agent-based-modeling.md
       - Read a result and its provenance: guide/results.md
       - Access and lifetime: digital-twins/lifetime.md
   - Work with observations:

@@ -15,3 +15,5 @@ If a colleague has shared a study, ask for the hosting Runtime and twin identifi
 3. Establish an individual subject, or use one already in the twin. A new named twin has a place to record work. The subject and its geometry give a dependent quality its scientific context. [Make your first observation](../guide/observations.md)
 
 A context scope is the software handle for working in this twin. Selecting the watershed as context changes where the next observation belongs. It keeps both the watershed and its rainfall in the same study. [Work in a twin](working.md) · [Scope reference](../reference/scopes.md)
+
+A field observer in a watershed can also remember a storm warning and answer the coordinator that sent it. Give an individual that capacity by binding a k.Actors behavior. [Agent-based modeling](agent-based-modeling.md)

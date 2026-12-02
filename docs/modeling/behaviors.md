@@ -2,6 +2,8 @@
 
 Use k.Actors when an observation, twin or user needs behavior over time, or when an application must respond to messages and user actions. For instance, an author can build a form for choosing a study area and reporting results. For a new way to compute a scientific quantity, start with a k.IM model. [Write a semantic model](models.md)
 
+For a behavior that belongs to a particular observation, publish its source and bind it when creating the individual. [Model a storm warning in a twin](../digital-twins/agent-based-modeling.md)
+
 ## Run a behavior locally
 
 Open **Applications, Scripts and Test cases**. Use **Create** for a template or **Open** for a `.kactor` file. Save it to reparse the source. Invalid source stays editable and its diagnostics show what to fix. With valid source and a local Runtime, compile and run from the toolbar. A run opens an agent console. Check its state and messages, send text input where the behavior expects it, and stop the individual agent when you finish.

@@ -53,4 +53,6 @@ The grammar accepts an `on` phase or event prefix on `set`. A bracketed expressi
 
 Exercise the model in Modeler with a known subject, then request its observable to check discovery. [Worked water-balance model](../../modeling/models.md#declare-a-computations-inputs) · [Resolver](../services/resolver/index.md)
 
+A k.IM model or observation definition can also attach a k.Actors actor to each individual it creates. [Bind a behavior to a field observer](../../digital-twins/agent-based-modeling.md#give-a-field-observer-a-behavior)
+
 [Full language guide](https://github.com/integratedmodelling/klab-services/blob/develop/docs/KIM.md) · [Kim grammar](https://github.com/integratedmodelling/klab-languages/blob/60ad63e36d2930bf5afea853271133a7ac83e2b8/org.integratedmodelling.languages.kim/src/org/integratedmodelling/languages/Kim.xtext) · [Groovy expression reference](https://github.com/integratedmodelling/klab-services/blob/develop/docs/EXPRESSIONS.md)

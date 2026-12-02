@@ -17,7 +17,7 @@ editorial:
     - title: Get started
       covers: Identity, service readiness and the first observation in Modeler.
     - title: Digital twins
-      covers: Choose or create a twin, select a subject and observer, inspect results, share and reopen the study.
+      covers: Choose or create a twin, select a subject and observer, inspect results, share and reopen the study. Include Agent-based modeling with k.IM binding and k.Actors examples of agents reacting and communicating.
     - title: Work with observations
       covers: Meaning, method selection, coverage, evidence, terminology and troubleshooting.
     - title: Model and publish
@@ -57,6 +57,17 @@ sources:
       - '*/languages/SemanticSyntaxImpl.java'
       - '*/languages/api/SemanticSyntax.java'
     klab-services:
+      - '*/api/digitaltwin/ContextEvent.java'
+      - '*/runtime/digitaltwin/ObservationBehaviors.java'
+      - '*/runtime/digitaltwin/AgentDirectory.java'
+      - '*/runtime/neo4j/ContextEventJournal.java'
+      - '*/runtime/kactors/RuntimeAgentBase.java'
+      - '*/runtime/libraries/CoreActorLibrary.java'
+      - '*/runtime/language/EventHandlerSyntaxTest.java'
+      - '*/runtime/language/ObservationBindingSyntaxTest.java'
+      - '*/runtime/neo4j/ContextEventJournalTest.java'
+      - 'tools/validation/ContextBehaviorLiveCheck.java'
+      - 'tools/validation/context-behavior-cessation.kactors.template'
       - 'llm/resources.json'
       - '*/api/lang/Contextualizable.java'
       - '*/api/lang/kim/KimObservable.java'
