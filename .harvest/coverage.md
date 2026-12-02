@@ -40,6 +40,8 @@ Hydrology terms and rates are teaching fixtures. The remaining change to the
 Services README links to the published handbook. The corresponding source guides are `KIM.md`, `OBSERVABLES.md`,
 `EXPRESSIONS.md` and `OCCURRENCE.md` in the Services checkout.
 
+The follow-up on inline process actions updates the model guide and k.IM reference against the local Services implementation. `ProcedureExecutor` and `CompiledDataflow` establish whole-observation bindings and dispatch. `ScalarComputationGroovy`, `TemporalScalarExecution` and `LocalTemporalWriteSet` establish per-state integration and the prior-state rule. `UnitServiceImpl.temporalDerivative` supplies the per-second convention. `TemporalProcessIntegrationTest` exercises the scheduler, unequal calendar steps, created and affected stock, failed commits and restoration. The reviewed worktree SHA-256 prefixes are `568e3efaf31181bb` for `ProcedureExecutor.java`, `3071fd97093e8aee` for `ScalarComputationGroovy.java` and `17bbcc4c67a21956` for `TemporalProcessIntegrationTest.java`. This focused revision leaves the full harvest open for concurrent changes to the authority, web UI and digital-twin sources.
+
 | Handbook page | Reader task and owning evidence |
 | --- | --- |
 | `docs/index.md` | Formulate a scientific question. Services `docs/KLAB.md` (“Introduction”), `docs/SEMANTIC_MODELING.md` (“Meaning as the key to knowledge”) and IDE `docs/GETTING_STARTED.md`. |
