@@ -25,13 +25,27 @@ export_raster_stack("survey.tif", [
 
 On the qualified four-service build, both 4 × 5 staging bands matched their source at every position. Each had 18 valid cells in metres. The notebook reads this file, checks its labels and counts, and uses the validity mask in calculations. [Explore the exported bands](../../notebooks/index.md)
 
-## Choose the date before observing
+## Select a date from one observation
 
-When data change over time, constrain the root observation geometry to the requested date interval **before** resolving the quality. Use an independently bounded observation per date on the qualified STAC deployment. For such an observation the optional third argument to `RasterExportBand` is its matching `ScanSlice`. Date labels on a file identify the selections you supplied.
+On four-service distribution `develop/202612051343`, a direct numeric STAC model can supply multiple daily slices of one observation. Give the study region a bounded daily time grid before observing the quality. For an elevation observation covering January 1 and 2, 2020, select each day with its UTC start and end in epoch milliseconds.
 
-| 1 and 2 January 2020, UTC | Result on distribution `develop/202612051251` |
-|---|---|
-| Separate daily observations | All 40 point samples and both exported bands matched the daily source values, metres and different masks. |
-| Select day one, day two and day one again on a single two-day observation | All three selections returned the same full-period mosaic. Both daily masks were lost. |
+```python
+from klab_client import RasterExportBand, ScanSlice, export_raster_stack
 
-For a time series used in science, verify the dated inputs and at least one changing value and missing position on each date. The notebook contains the verified daily file. [Qualification record and reproduction command](https://github.com/integratedmodelling/klab-services/blob/56c065330f2d68a1b7b866b64fd6854d65e4e189/python-client/docs/stage-two.md#ordered-bands-and-a-changing-source-on-the-qualified-build)
+starts = [1577836800000, 1577923200000]
+slices = [ScanSlice("TEMPORAL_TRANSITION", f"{s}-{s + 86400000}", s, s + 86400000)
+          for s in starts]
+
+for selection in [slices[0], slices[1], slices[0]]:
+    point = elevation.fetch_data([0], curve="D2_XY", slice=selection)
+    print(point.values[0], point.units)
+
+export_raster_stack("daily-elevation.tif", [
+    RasterExportBand("2020-01-01", elevation, slices[0]),
+    RasterExportBand("2020-01-02", elevation, slices[1]),
+])
+```
+
+On the staging grid, offset zero is the southwest cell. The three reads return **16, 1000.125 and 16 m**. Each exported band has 18 valid cells, with different missing positions on the two dates. The combined file matches the notebook's daily example byte for byte. [Explore the two dates](../../notebooks/index.md)
+
+If your observation was computed on the earlier `develop/202612051251` build, it may contain only a whole-period mosaic. Recompute it on the fixed distribution to select its daily states. When using the earlier build, create a separately bounded observation for each day. The live qualification covers an embedded numeric STAC adapter, a direct model and a daily grid. [Source comparisons and supported configuration](https://github.com/integratedmodelling/klab-services/blob/44d389fe2e57a38c80e5efe80d6b9fc46c0c1f65/python-client/docs/stage-two.md#selecting-two-dates-on-one-stac-observation)
