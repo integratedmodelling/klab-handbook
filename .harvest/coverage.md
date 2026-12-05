@@ -84,6 +84,13 @@ The expanded edition keeps the first-observation and results URLs and adds the f
 
 The 2 December 2026 revision to `reference/languages/worldview.md` traces the implicit process type to `Process` in `imod/src/imod.kwv` and the temperature bearer to `WaterBody` in `imod/src/earth.kwv`, both at `7670bbf596d455f2733ebf28b446c7bf26e8f5d2`. The services ontology and observables guides and §7.4 of the LLM domain context pack distinguish a keyword's root binding from a narrower parent and a bearer-qualified expression. The edition inventory tracks both worldview files. Hydrology names in this example are illustrative.
 
+The predicate section of `reference/languages/worldview.md` follows the working-tree
+contracts in Services `docs/ONTOLOGY_LANGUAGE.md` §7.3 and §7.7 and
+`docs/CONSEQUENCE_ENGINE.md` (Implication). The sibling `Worldview.xtext`,
+Services `AttributedPredicateInheritanceTest` and LAND
+`AttributedPredicateComparisonTest` cover the syntax, named parents and
+directional mediation cases.
+
 The figure and editable drawing in `docs/media/` reproduce the services sources `docs/presentations/diagrams/semantic-observation-cycle.drawio.png` and `.drawio`. The adjacent license is the original services `LICENSE.txt`. The erosion study illustrates the observation cycle. It does not report a live measurement.
 
 The canonical geospatial README now identifies its own repository and snapshot artifacts. Its WFS entry describes the incomplete encoder verified in `WFSAdapter.java`. The alternate checkout's README now identifies the geospatial artifact and upstream repository. Their corrected README digests begin `6451dd2adddb22da` and `aac01dc4cadd13cb` respectively. The two checkouts were reviewed separately. The public handbook uses the canonical implementation to describe supported operations.
