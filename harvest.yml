@@ -4,7 +4,7 @@ editorial:
   landing: Explain why scientific contributions need shared meanings, show how a digital twin preserves evidence, then walk into Modeler and the first observation.
   audiences:
     - Scientists and modelers using k.LAB
-    - Developers integrating with k.LAB, primarily in Java
+    - Developers integrating with k.LAB in Java or Python
   priorities:                         # Highest priority first
     - Help a newcomer make and interpret a first observation.
     - Help users work in, inspect, share and return to digital twins.
@@ -12,6 +12,7 @@ editorial:
     - Explain semantic modeling and using the IDE through concrete tasks.
     - Show how to discover and use authorities and components.
     - Give Java developers a working path from a client to an observation.
+    - Maintain a separate Python application guide and a notebook chapter with downloadable, tested examples.
   voice: Explain the scientific task first. Define k.LAB terms at first use.
   structure:
     - title: Get started
@@ -26,6 +27,10 @@ editorial:
       covers: Observable and project languages, scopes, and operational services with overviews, public APIs, configuration and HTTP contracts.
     - title: Java developers
       covers: Client setup, scoped observations, service components and authority providers.
+    - title: Python developers
+      covers: Connect an application, observe within a scope, monitor a job and verify scientific data against its source.
+    - title: Notebooks
+      covers: Run downloadable handbook examples in a clean kernel with portable sample data and optional authenticated live work.
   appearance:
     - Keep a persistent chapter index and make links, tables and code readable on a narrow screen.
     - Use a quiet forest-green accent and preserve enough contrast for field and office reading.
@@ -165,11 +170,11 @@ sources:
     klab.product: [pom.xml, '*/PackageComponentMojo.java']
 
 python:
-  mode: deferred                      # Change to integrated after the client lands
+  mode: integrated
   project: klab-services
   source_ref: refs/remotes/origin/feat/python-final-candidate-acceptance
   directory: python-client            # Relative to the repository, or . for the entire tree
   related_documents: ['docs/PYTHON_CLIENT_*.md']
   target_ref: refs/remotes/origin/develop
-  integration_commit: null            # Full SHA of the landing commit on the target
-  evidence: ['*.py', '*.ipynb', 'pyproject.toml', '*/pyproject.toml', 'setup.cfg', '*/setup.cfg']
+  integration_commit: ffe6deed9718f0205fb694a495e97645f1b7f1cd            # Full SHA of the landing commit on the target
+  evidence: ['*.py', '*.ipynb', 'pyproject.toml', '*/pyproject.toml', 'setup.cfg', '*/setup.cfg', 'docs/stage-two*.json', '*/docs/stage-two*.json']

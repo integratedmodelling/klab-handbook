@@ -26,4 +26,8 @@ A resource describes what an adapter can read. A semantic model tells k.LAB what
 
 Build a client against the public Java contracts, submit a quality for a subject in an existing twin, or extend a service with a component. The client example includes its Maven project and source. [Set up a Java client](developers/java.md) · [Package a component](developers/components.md)
 
+## Develop with Python
+
+Connect to the four services, submit a quality for a subject, or explore a verified GeoTIFF in a notebook. The notebook starts with downloadable data and can also make a live observation. [Connect a Python application](developers/python/index.md) · [Run the handbook examples](notebooks/index.md)
+
 The founding rationale, governance and architecture are described in the technical note on the commons. [Executable semantics for a knowledge commons](https://github.com/integratedmodelling/klab-services/blob/8737d5e1f7b5301bbaee8c6cdf8a1936a607116d/docs/KLAB.md)

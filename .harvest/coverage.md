@@ -101,7 +101,7 @@ The component exercise generated unwanted starters when Maven chose an older arc
 
 - User workflows take priority over service internals. Resolver profiling, classifier recovery, admission proofs, OWL translation audits, proposed extensions, storage benchmarks and Spark pilots remain in the services repository. The handbook carries forward the user-visible distinctions they establish, including coverage, missing values and durable results.
 - The IDE's developer history, engineering notes and implementation handoffs remain background evidence. User guides and current public contracts govern the published workflow. LAND drafts and integration proposals are historical context for the implemented bindings and catalog behavior.
-- Both obsolete documentation sites are excluded. This edition becomes the baseline for subsequent reviews. The Python candidate is deferred until a verified landing in `develop`. Candidate content is outside the public file tree, navigation and search.
+- Both obsolete documentation sites are excluded. This edition becomes the baseline for subsequent reviews. The initial edition deferred Python pending integration. The December 5 Python and notebook edition below uses the integrated client.
 - The Java example uses an existing subject and a service ID supplied by the reader. A live authenticated observation and deployment-specific scientific values require a user's authorized twin, installed knowledge and matching services. The edition's local checks cover compilation, request scope and returned failures. They do not establish remote service availability.
 
 ## Verification
@@ -129,3 +129,14 @@ The strict MkDocs build indexed all 45 pages. The rendered local links and ancho
 The installed Services language artifacts parsed the displayed worldview, k.IM, strategy and k.Actors documents and both observable declarations. Scientific evaluation still depends on the loaded worldview, data and user context. Requests to the four default local public status URLs timed out during this pass. The HTTP reference was verified against source; authenticated operations and live deployments were outside this check.
 
 On 2 December 2026 the worldview parser accepted the revised hydrology example. An isolated Reasoner resolved `imod:Process` to `odo:Process` and entailed that both a keyword-only process and a process explicitly naming that alias are subclasses of the same core process. It also entailed that Runoff specializes WaterFlow in the example. The handbook and a freshly initialized harvester site both built in MkDocs strict mode.
+
+### Python developers and notebooks, 5 December 2026
+
+The integrated `klab-services` client at `56c065330f2d68a1b7b866b64fd6854d65e4e189` supplies the public imports, installation metadata, scope and observation workflows, and scientific qualification. Reader paths cover application setup, submitting a scoped observation, reading the result, and running the downloadable notebook. Source receipts include `python-client/pyproject.toml`, `src/klab_client/__init__.py`, `src/klab_client/raster_stack.py`, `docs/applications.md`, `docs/java-parity.md`, `docs/stage-two-series.json` and `tests/live/stage_two_series.py` under that client.
+
+The published inputs are the two small synthetic exports from distribution `develop/202612051251`, geospatial component `98dc46e`. A fresh Jupyter kernel executed the notebook from a reader-style download directory with the installed client, offline and authenticated to the qualified local stack. The offline checks found 18 valid cells per band, preserved a genuine zero, and found the expected distinct daily masks. The live cell created a temporary twin and returned 123.25 m at all three offsets. The source notebook has empty outputs. Single-observation temporal selection is still open and is explained on the scientific data page. Independent notebook users can complete both file-based examples without a staging account.
+
+- `staging-bands.tif` SHA-256 `85ccd0935049d112406f085c47511d2c39a9e6a9bc9bf491adfb0d5300bc54c1`
+- `staging-dates.tif` SHA-256 `28b2543183c8245a773e7acd14ec41702eebe47fca27687d8678ea620f764682`
+
+This scoped pass covers the Python edition. The full inventory scan also reported unrelated stack changes and retained the previous evidence for the unavailable optional geospatial checkout. The broader inventory remains pending.

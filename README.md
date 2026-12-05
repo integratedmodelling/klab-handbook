@@ -32,4 +32,4 @@ To start a new review from the handbook checkout, run:
 python ../klab-documentation-harvester/scripts/harvest.py scan --site . --workspace ..
 ```
 
-Reconcile changed evidence and reader-facing pages, check the rendered site with a strict build, then run `python ../klab-documentation-harvester/scripts/harvest.py accept --site .`. The current handbook is the baseline for that review. The previous documentation sites have been retired. The Python client is deferred until its integration into `develop`; the tracked candidate ref and activation settings live in `harvest.yml`.
+Reconcile changed evidence and reader-facing pages, check the rendered site with a strict build, then run `python ../klab-documentation-harvester/scripts/harvest.py accept --site .`. The current handbook is the baseline for that review. The previous documentation sites have been retired. The Python developers and Notebooks chapters follow the integrated client on `develop`. The verified landing is recorded in `harvest.yml`. Re-execute the downloadable notebook with the pinned client when refreshing the examples.

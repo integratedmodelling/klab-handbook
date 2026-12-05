@@ -1,6 +1,6 @@
 site_name: k.LAB Handbook
 site_url: !ENV [HANDBOOK_SITE_URL, 'https://integratedmodelling.github.io/klab-handbook/']
-site_description: Make and interpret scientific observations, publish semantic models and develop Java clients for k.LAB.
+site_description: Make and interpret scientific observations, publish semantic models and develop Java and Python clients for k.LAB.
 use_directory_urls: false
 theme:
   name: readthedocs
@@ -72,6 +72,12 @@ nav:
       - Submit an observation: developers/observations.md
       - Package a component: developers/components.md
       - Implement an authority: developers/authorities.md
+  - Python developers:
+      - Connect a Python application: developers/python/index.md
+      - Submit an observation: developers/python/observations.md
+      - Read scientific data: developers/python/data.md
+  - Notebooks:
+      - Run the handbook examples: notebooks/index.md
 exclude_docs: |
   **/target/**
 validation:
