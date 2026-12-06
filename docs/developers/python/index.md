@@ -4,11 +4,13 @@ Use the Python client to ask the same scientific question as Modeler, then bring
 
 ## Install the client
 
-Install Git and Python 3.11 or newer. Activate a virtual environment and install the revision used in this edition. The `local` extra enables certificate authentication and the `analysis` extra enables georeferenced raster analysis.
+Install Git and Python 3.11 or newer. In your project's Python environment, the following command installs the latest integrated client from `develop`. The `local` extra enables certificate authentication and the `analysis` extra enables georeferenced raster analysis. For a first installation, the notebook guide shows how to create a private environment on Windows, macOS or Linux. [Step-by-step setup](../../notebooks/index.md#install-and-start-jupyterlab)
 
 ```sh
-python -m pip install "klab-python-client[analysis,local] @ git+https://github.com/integratedmodelling/klab-services.git@56c065330f2d68a1b7b866b64fd6854d65e4e189#subdirectory=python-client"
+python -m pip install --upgrade "klab-python-client[analysis,local] @ git+https://github.com/integratedmodelling/klab-services.git@develop#subdirectory=python-client"
 ```
+
+A fresh installation follows the branch at install time. To refresh an existing installation when the client still reports the same package version, uninstall just the client with `python -m pip uninstall klab-python-client`, then rerun the install command. To reproduce a historical run, replace `@develop` with that run's full commit hash. [pip's Git installation guide](https://pip.pypa.io/en/stable/topics/vcs-support/)
 
 ## Open a session with the four services
 
