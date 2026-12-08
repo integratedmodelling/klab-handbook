@@ -87,11 +87,13 @@ log session or an installer rebuild. Unrelated source changes and the
 unavailable `klab.component.geospatial.dioporco` checkout remain in the
 pending harvest at that point. The edition reconciliation above records the subsequent full review.
 
+The stack commands were checked against the Services worktree at `d2d1c99cd`, including SHA-256 prefixes `d5ac6d56faab4b93` for `TerminalStackCommands.java`, `1029106a9f66bb6d` for `StackImpl.java` and `c2de7295500664d0` for `StackImplTest.java`. A loopback catalog and temporary local cache exercised listing, verification, installation, repair and deletion. This check covers the local build of the CLI.
+
 | Handbook page | Reader task and owning evidence |
 | --- | --- |
 | `docs/index.md` | Formulate a scientific question. Services `docs/KLAB.md` (“Introduction”), `docs/SEMANTIC_MODELING.md` (“Meaning as the key to knowledge”) and IDE `docs/GETTING_STARTED.md`. |
 | `docs/guide/setup.md` | Install Modeler, import a named certificate, select a distribution and open a project. IDE `docs/GETTING_STARTED.md` (identity), `docs/SERVICES.md` (local distributions), `docs/PROJECT.md`; services `CertificateAuthenticationTest` and `docs/SERVICES.md`. The installer responded with HTTP 200 and the Hub required authentication when checked. |
-| `docs/guide/cli.md` | Check identity and local services, run k.Actors files or synchronized URNs, and inspect scopes and logs. Services `klab.cli/README.md`, `KlabCLI`, `TerminalSession`, `ActorExecution`, `TerminalLogs` and their focused tests. IDE `conveyor.conf`. |
+| `docs/guide/cli.md` | Check identity and local services, manage distributions, run k.Actors files or synchronized URNs, and inspect scopes and logs. Services `klab.cli/README.md`, `KlabCLI`, `TerminalSession`, `TerminalStackCommands`, `StackImpl`, `StackImplTest`, `ActorExecution`, `TerminalLogs` and their focused tests. IDE `conveyor.conf`. |
 | `docs/guide/observations.md` | Select a twin, observer and individual context, preview geometry and submit. IDE `docs/DIGITAL_TWINS.md` (“Context, observer, and geometry”), `docs/SEMANTIC_COMPOSER.md`, `KlabIDEController`; services `ObservableSubmission`, `ObservableSubmissionTest`, `docs/OBSERVERS.md`. |
 | `docs/guide/meaning.md` | Read relationships, choose a declared observable and recognize a missing identity. IDE `docs/WORLDVIEW.md`, `docs/SEMANTIC_COMPOSER.md`; services `docs/OBSERVABLES.md`, `docs/IDENTITY_REQUIREMENTS.md`. |
 | `docs/guide/resolution.md` | Explain why two requests can choose different methods or have partial coverage. Services `docs/RESOLUTION.md` (“Model ranking”, “Coverage and references”), `docs/OBSERVATION.md` (“Geometry and Scale contract”), `docs/GRID_COVERAGE.md` (cell centres and missing data). |
