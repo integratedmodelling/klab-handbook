@@ -89,6 +89,8 @@ pending harvest at that point. The edition reconciliation above records the subs
 
 The stack commands were checked against the Services worktree at `d2d1c99cd`, including SHA-256 prefixes `d5ac6d56faab4b93` for `TerminalStackCommands.java`, `1029106a9f66bb6d` for `StackImpl.java` and `c2de7295500664d0` for `StackImplTest.java`. A loopback catalog and temporary local cache exercised listing, verification, installation, repair and deletion. This check covers the local build of the CLI.
 
+The follow-up on build selection and automatic startup uses the Services worktree at `98978dbf9`. The reviewed SHA-256 prefixes are `a11b13716c214aa9` for `TerminalStackCommands.java`, `52570d768719b2c1` for `TerminalSession.java`, and `a5d6ba7dfee5b010` for `EngineImpl.java`. A two-build loopback test checked the selection across CLI invocations. `EngineImplTest` checks that local startup uses the saved build, and `KlabCLITest` checks the startup notice.
+
 | Handbook page | Reader task and owning evidence |
 | --- | --- |
 | `docs/index.md` | Formulate a scientific question. Services `docs/KLAB.md` (“Introduction”), `docs/SEMANTIC_MODELING.md` (“Meaning as the key to knowledge”) and IDE `docs/GETTING_STARTED.md`. |
