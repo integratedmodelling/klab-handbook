@@ -7,6 +7,7 @@ editorial:
     - Developers integrating with k.LAB in Java or Python
   priorities:                         # Highest priority first
     - Help a newcomer make and interpret a first observation.
+    - Show how to use the command line for authentication, local services, k.Actors scripts and test cases, status, and logs.
     - Help users work in, inspect, share and return to digital twins.
     - Maintain the language, scope and service reference immediately before Java developers.
     - Explain semantic modeling and using the IDE through concrete tasks.
@@ -16,7 +17,7 @@ editorial:
   voice: Explain the scientific task first. Define k.LAB terms at first use.
   structure:
     - title: Get started
-      covers: Identity, service readiness and the first observation in Modeler.
+      covers: Identity, service readiness, the first observation in Modeler, and the command-line workflow.
     - title: Digital twins
       covers: Choose or create a twin, select a subject and observer, inspect results, share and reopen the study. Include Agent-based modeling with k.IM binding and k.Actors examples of agents reacting and communicating.
     - title: Work with observations
@@ -62,6 +63,10 @@ sources:
       - '*/languages/SemanticSyntaxImpl.java'
       - '*/languages/api/SemanticSyntax.java'
     klab-services:
+      - 'klab.cli/src/main/java/org/integratedmodelling/cli/KlabCLI.java'
+      - 'klab.cli/src/main/java/org/integratedmodelling/cli/Terminal*.java'
+      - 'klab.cli/src/main/java/org/integratedmodelling/cli/ActorExecution.java'
+      - 'klab.cli/src/test/java/org/integratedmodelling/cli/*Test.java'
       - '*/api/digitaltwin/ContextEvent.java'
       - '*/runtime/digitaltwin/ObservationBehaviors.java'
       - '*/runtime/digitaltwin/AgentDirectory.java'
@@ -107,6 +112,14 @@ sources:
       - '*/application/controllers/KlabAdminController.java'
       - '*/application/security/ServiceSecurityConfiguration.java'
       - '*/controllers/ResourceCRUDController.java'
+      - '*/controllers/ResourcesDatabaseController.java'
+      - '*/controllers/WorkflowController.java'
+      - '*/webui/authorities/AuthoritySearch.vue'
+      - '*/webui/CommentPane.vue'
+      - '*/webui/ResourceGeometryFields.vue'
+      - '*/persistence/ResourcesDatabaseManagerTest.java'
+      - '*/runtime/table/ObservationTableProcessor.java'
+      - 'tools/validation/ObservationTableLiveCheck.java'
       - '*/controllers/ReasonerController.java'
       - '*/controllers/ResolverController.java'
       - '*/controllers/RuntimeServerController.java'
@@ -156,6 +169,7 @@ sources:
       - docs/presentations/diagrams/semantic-observation-cycle.drawio.png
       - LICENSE.txt
     klab-ide:
+      - conveyor.conf
       - '*/KlabIDEController.java'
       - '*/ObserverScopeIdentityTest.java'
     klab.authority.land: ['*/LandAuthority.java', '*/LandAuthorityTest.java', '*/CatalogEntryIdentityTest.java']

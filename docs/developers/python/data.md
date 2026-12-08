@@ -49,3 +49,11 @@ export_raster_stack("daily-elevation.tif", [
 On the staging grid, offset zero is the southwest cell. The three reads return **16, 1000.125 and 16 m**. Each exported band has 18 valid cells, with different missing positions on the two dates. The combined file matches the notebook's daily example byte for byte. [Explore the two dates](../../notebooks/index.md)
 
 If your observation was computed on the earlier `develop/202612051251` build, it may contain only a whole-period mosaic. Recompute it on the fixed distribution to select its daily states. When using the earlier build, create a separately bounded observation for each day. The live qualification covers an embedded numeric STAC adapter, a direct model and a daily grid. [Source comparisons and supported configuration](https://github.com/integratedmodelling/klab-services/blob/44d389fe2e57a38c80e5efe80d6b9fc46c0c1f65/python-client/docs/stage-two.md#selecting-two-dates-on-one-stac-observation)
+
+## Keep category labels and missing values
+
+Distinguish a numeric raster with a source codebook from an exported keyed observation. For the numeric case, retain the resource URN and get its authored codebook from Resources. In the staging example, the numeric GeoTIFF preserves valid zeroes and represents missing cells as NaN. The labels come from the separate source codebook. With the `analysis` extra installed, apply a `RasterCategories` dictionary with `categorize_raster` and use the resulting `valid` mask alongside `category` and `value`.
+
+The native keyed GeoTIFF qualified on `develop/202612051422` includes its own key-to-label dictionary in `TIFFTAG_IMAGEDESCRIPTION`. Decode each file with that dictionary and its mask. Key numbers can vary between exports. Use the Runtime observation's point reads when you need qualified concept URNs. The offline keyed example recovered both display classes and two missing cells without a service connection.
+
+[Codebook and keyed GeoTIFF examples](https://github.com/integratedmodelling/klab-services/blob/c7537876ad7a8fedb8f56c8aa9106f7a0ec12de4/python-client/docs/api.md#read-source-authored-category-labels) · [Categorical and keyed qualification](https://github.com/integratedmodelling/klab-services/blob/c7537876ad7a8fedb8f56c8aa9106f7a0ec12de4/python-client/docs/stage-two.md#native-worldview-backed-keyed-raster)

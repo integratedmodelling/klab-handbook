@@ -8,6 +8,14 @@ Open the completed activity in the twin, then open its observation card. Check t
 
 A collective may complete with zero members in the requested context. That is a different finding from a failed generator, an inaccessible input, or a request that never had an extent. Consult the activity outcome before interpreting a blank display.
 
+## Read an observation table
+
+A named k.IM observation table reduces values from observables in the twin, for example to count grid cells in elevation bands. Use a table definition published in a project you can read. Focus the twin on the study area before submitting the table by its qualified name. In Java, use `engine.observeTable(urn, focus)` and read the completed result through `RuntimeService.readTable(observationId, focus)`. In a Runtime-hosted k.Actors behavior, a focused context proxy can request the table and return a handle with `markdown()` and `csv()` methods.
+
+Start with aligned numeric inputs, explicit bins and simple counts. A bin cut belongs to the higher interval. Keep missing buckets and empty selections distinct from a count of zero. Record the table definition, subject, modeled slice and input revisions with the result. The first implementation covers initialization and unambiguous single-state focus, with explicit initialization selection when several states are present. Check your Runtime's supported subset before using object aggregation, historical selections or continuous refresh.
+
+[Table request examples and supported subset](https://github.com/integratedmodelling/klab-services/blob/10bf052f7488526127f28a8d9fdb4e659569b48a/docs/OBSERVATION_TABLE_IMPLEMENTATION.md#requesting-a-table)
+
 ## Follow two kinds of evidence
 
 | Question | View | What to look for |

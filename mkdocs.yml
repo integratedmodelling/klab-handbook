@@ -18,6 +18,7 @@ nav:
   - Get started:
       - Set up k.LAB Modeler: guide/setup.md
       - Make your first observation: guide/observations.md
+      - Command line: guide/cli.md
   - Digital twins:
       - Choose or create a twin: digital-twins/index.md
       - Work in a twin: digital-twins/working.md

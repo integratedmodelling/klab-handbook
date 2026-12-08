@@ -23,6 +23,8 @@ Open the service buttons in the lower navigation rail. If several instances are 
 
 For a local stack, open distribution management using the download button. **Synchronize** the selected binary distribution, then use **Verify integrity**. To switch builds, stop local services, choose **Make current** and wait for **Current**. Start the selected build with the power control and wait for the services you need.
 
+To check the stack or run a script from a terminal, use the `klab` launcher included with Modeler. [Command line](cli.md)
+
 ## Find a starting asset
 
 Open **Workspaces**, choose an accessible workspace in the section browser, and expand a project in the right-hand tree. Double-click a model or observation definition to open its source. Use the **Knowledge Inspector** to check what it describes. For the exercise, find a definition that establishes a subject such as a study region, and a model or quality applicable to that subject. A project maintainer can identify a pair with known coverage.

@@ -6,7 +6,11 @@ A resource is a description that a k.LAB service and its adapter understand. For
 
 Search **Resources** for an existing resource before making a new description. Open a candidate and inspect its identity, geometry, interface, license and authoritative service. The browser can also show resources submitted to the focal twin. **Show published local resources** reveals local copies already published.
 
-Check which adapters the selected service advertises. The geospatial component includes WCS and STAC encoders. In the edition's source, the WFS adapter's encoder is a scaffold. Choose a verified adapter for the operation and format you need. The generators component provides synthetic geographic data for testing. A terrain produced by its fractal generator is a simulated surface, which matters if someone intends to use it as measured elevation.
+Check which adapters the selected service advertises. The geospatial component supports local rasters and GeoJSON, numeric WCS coverages, and WFS feature sources in negotiated GeoJSON or GML formats. For STAC, select an asset to read a numeric raster or vector source. Omitting the asset requests Item footprints. Check the installed component version and the formats advertised by your endpoint. [Adapter parameters](https://github.com/integratedmodelling/klab.component.geospatial/blob/98dc46e04f3d04d6a67a3915fe90ab52a2d69e2f/README.md#resource-adapters) The generators component provides synthetic geographic data for testing. A terrain produced by its fractal generator is a simulated surface, which matters if someone intends to use it as measured elevation.
+
+## Inspect or edit a catalog footprint
+
+In the Resources dashboard, open the resource catalog and select a visible resource. Use the footprint preview to inspect where the resource advertises spatial coverage. If you have write access and need to correct its descriptor, edit **Geometry** and inspect the resulting preview before saving. For a service-backed coverage, compare the bounds, coordinate reference system and time extent with the provider's metadata. A descriptor edit changes what k.LAB records about the resource. Check a sample value or completed observation separately to establish what the provider actually returns.
 
 ## Create and check the description
 

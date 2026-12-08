@@ -22,3 +22,7 @@ An ordinary project can adopt an existing worldview and publish models using it.
 4. For a Git-managed project, review the changed files under **Team**. Use **Commit and publish project…** when you intend to share them. Save, successful semantic validation and publication are distinct milestones. A published model still needs admissible inputs in the context in which someone requests it.
 
 Project settings, including worldview declarations and dependencies, are stored in `META-INF/manifest.json`. Changes to these settings also need to be committed if the project is shared through Git. Use **Additional material…** for supporting notes, styles, localization or images. Keep a worked example with the contribution so a reviewer can check its meaning and result. [Write a semantic model](models.md) · [Review a contribution](review.md)
+
+## Discuss a saved statement
+
+In the Resources dashboard's **Workspaces** editor, open **Comments**. Select a saved semantic statement before posting if the comment concerns that statement. Save pending source changes first so the discussion has a stable target. A thread can be marked **Orphaned** when its target can no longer be located after an edit. Inspect the saved target or discuss the replacement before resolving the thread. Use a [workflow decision](review.md) for a review action that needs a recorded stage transition.

@@ -10,6 +10,8 @@ Open **Applications, Scripts and Test cases**. Use **Create** for a template or 
 
 For a standalone behavior, save and compile before using the cloud-upload action. Publication to a project needs a local Resources service and permission on the destination. Check the target document because publishing an existing identity replaces its source.
 
+To run a script or test case from a terminal or automation job, use the Modeler launcher. [Run scripts and tests from the command line](../guide/cli.md#run-a-script-or-test-case)
+
 ## Edit a project application
 
 1. In **Workspaces**, find a saved project application targeting `WEB` or `ANY`. Choose **Edit and run application locally**. Modeler opens a managed working copy.

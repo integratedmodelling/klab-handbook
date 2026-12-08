@@ -2,6 +2,32 @@
 
 Reviewed on 1 December 2026 for scientists, modelers and Java developers working with the k.LAB 1.0 stack. The first exercise uses a subject and an available quality chosen from the reader's own project. It assumes access to an operational stack and an appropriate worldview. The rainfall and water-balance listings are language examples with deployment-specific terms and resource identifiers.
 
+## Reconciled edition, 8 December 2026
+
+This review covers 256 added and 128 changed evidence files with no removals.
+The scan read 14 source entries. The optional
+`klab.component.geospatial.dioporco` checkout was absent, so its accepted
+file hashes were carried forward without a fresh review. The canonical
+geospatial checkout supports the updated adapter guidance. The `@python`
+entry pins the integrated `develop` client at
+`10bf052f7488526127f28a8d9fdb4e659569b48a`. Its 214 added records are the
+first full inventory of that client in the accepted snapshot.
+
+| Evidence reviewed | Disposition |
+| --- | --- |
+| Services, IDE, and CLI packaging | Updated setup and behavior navigation, CLI operation, resource footprints, workspace discussions and workflow stages. The Resources reference covers database changes, encrypted backups and the five administrator HTTP operations in `ResourcesDatabaseController`. Full-page extensions now appear under service Administration. |
+| Services observation tables and twin execution | Added the delivered numeric-table path to the results guide, including scope, counts and current limitations. The existing twin and agent pages cover committed messaging, focus, access and persistence. Distributed composition proposals, storage designs, profiling, validation internals and engineering notes stay in their owning documents. |
+| Worldview, language, and authority evidence | Kept the documented `inherits` versus `implies` distinction and existing model-action examples. Added Reasoner catalog and codelist browsing, LAND profile comparisons with their evidence limits, and the WRB naming boundary. UN, PubChem and Taxa identity guidance remains applicable. Draft crosswalks, authority implementation notes and reference fixtures remain source material. |
+| Geospatial, generator, archetype and product evidence | Replaced the stale WFS scaffold claim with the implemented GeoJSON and GML feature path and documented STAC asset selection. The geospatial audit distinguishes implemented adapters from proposed module bindings. The handbook retains the tested component packaging example and describes generated data as synthetic. Generator URN internals, archetype interface revisions and product distribution layout remain in the provider and packaging references. |
+| Integrated Python and notebook evidence | Retained the qualified daily STAC and notebook workflows. Added the source-coded versus native keyed raster distinction and linked the verified examples. Remaining SDK surfaces, live stubs, fixtures and parity work stay in the SDK reference. The existing notebook and its receipts continue to describe the exact distributions on which they were qualified. |
+
+The focused checks covered the anonymous CLI status and command help, the
+offline keyed GeoTIFF example, the harvester tests, and strict MkDocs builds
+of the handbook and starter. The new Resources HTTP methods were checked
+against their controller mappings. This review used the owning repositories'
+recorded live checks for actor execution, authority search, component
+integration and database recovery. It did not repeat those deployment tests.
+
 ## Checkouts and reproducibility
 
 The Git revisions below identify the source trees. [inventory.json](inventory.json) records the SHA-256 of every reviewed file as read from its worktree, including local documentation corrections. A later checkout of the same commit can differ from those bytes. For any table row below, look up the named project and path in the inventory to retrieve the precise edition of its evidence. Paths under `docs/` in the first column are relative to the handbook repository. In the evidence column, `services` denotes `klab-services`, and `IDE` denotes `klab-ide`. Symbol names identify the corresponding tracked source file.
@@ -42,10 +68,30 @@ Services README links to the published handbook. The corresponding source guides
 
 The follow-up on inline process actions updates the model guide and k.IM reference against the local Services implementation. `ProcedureExecutor` and `CompiledDataflow` establish whole-observation bindings and dispatch. `ScalarComputationGroovy`, `TemporalScalarExecution` and `LocalTemporalWriteSet` establish per-state integration and the prior-state rule. `UnitServiceImpl.temporalDerivative` supplies the per-second convention. `TemporalProcessIntegrationTest` exercises the scheduler, unequal calendar steps, created and affected stock, failed commits and restoration. The reviewed worktree SHA-256 prefixes are `568e3efaf31181bb` for `ProcedureExecutor.java`, `3071fd97093e8aee` for `ScalarComputationGroovy.java` and `17bbcc4c67a21956` for `TemporalProcessIntegrationTest.java`. This focused revision leaves the full harvest open for concurrent changes to the authority, web UI and digital-twin sources.
 
+The 8 December 2026 command-line revision adds `docs/guide/cli.md` and
+links to it from Modeler setup and behavior execution. The evidence is the
+`klab-services` worktree at `10bf052f7488526127f28a8d9fdb4e659569b48a` and
+`klab-ide` at `3d3571a33750dfcc9a7612addaa3da086fc24483`. The reviewed SHA-256
+prefixes are `97f2897a5530a9f4` for the CLI README,
+`864b3cde3481c823` for `TerminalSession.java`,
+`5fe29dcfcf7aa3fb` for `TerminalLogs.java`, and
+`8ef294ee3d2cd26f` for `conveyor.conf`. The source and test entries in
+`harvest.yml` track the terminal command registry, actor execution and
+diagnostics. The installer declaration identifies the `klab` executable.
+
+The focused launcher smoke check ran anonymous `?` and checked the service,
+certificate, script, test and diagnostics help. Both the maintained handbook
+and the starter passed strict MkDocs builds. This review used the existing
+CLI tests for request paths and does not qualify a live stack, a federated
+log session or an installer rebuild. Unrelated source changes and the
+unavailable `klab.component.geospatial.dioporco` checkout remain in the
+pending harvest at that point. The edition reconciliation above records the subsequent full review.
+
 | Handbook page | Reader task and owning evidence |
 | --- | --- |
 | `docs/index.md` | Formulate a scientific question. Services `docs/KLAB.md` (“Introduction”), `docs/SEMANTIC_MODELING.md` (“Meaning as the key to knowledge”) and IDE `docs/GETTING_STARTED.md`. |
 | `docs/guide/setup.md` | Install Modeler, import a named certificate, select a distribution and open a project. IDE `docs/GETTING_STARTED.md` (identity), `docs/SERVICES.md` (local distributions), `docs/PROJECT.md`; services `CertificateAuthenticationTest` and `docs/SERVICES.md`. The installer responded with HTTP 200 and the Hub required authentication when checked. |
+| `docs/guide/cli.md` | Check identity and local services, run k.Actors files or synchronized URNs, and inspect scopes and logs. Services `klab.cli/README.md`, `KlabCLI`, `TerminalSession`, `ActorExecution`, `TerminalLogs` and their focused tests. IDE `conveyor.conf`. |
 | `docs/guide/observations.md` | Select a twin, observer and individual context, preview geometry and submit. IDE `docs/DIGITAL_TWINS.md` (“Context, observer, and geometry”), `docs/SEMANTIC_COMPOSER.md`, `KlabIDEController`; services `ObservableSubmission`, `ObservableSubmissionTest`, `docs/OBSERVERS.md`. |
 | `docs/guide/meaning.md` | Read relationships, choose a declared observable and recognize a missing identity. IDE `docs/WORLDVIEW.md`, `docs/SEMANTIC_COMPOSER.md`; services `docs/OBSERVABLES.md`, `docs/IDENTITY_REQUIREMENTS.md`. |
 | `docs/guide/resolution.md` | Explain why two requests can choose different methods or have partial coverage. Services `docs/RESOLUTION.md` (“Model ranking”, “Coverage and references”), `docs/OBSERVATION.md` (“Geometry and Scale contract”), `docs/GRID_COVERAGE.md` (cell centres and missing data). |

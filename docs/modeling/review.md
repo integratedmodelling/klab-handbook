@@ -4,9 +4,9 @@ A workflow is a versioned process attached to a knowledge asset or resource. A r
 
 ## Find the assigned work
 
-Right-click the asset in its workspace tree and open **Workflows**, or open the **Workflows** section of a resource. Choose **Open flows** to inspect ongoing work. **Start workflow** lists definitions your service and role can start. Several flows can concern the same asset, so check the name and definition version. A read-only flow still lets you inspect its history.
+In the Resources dashboard, start from an asset in **Workspaces** or the resource catalog, or open **Workflows** to inspect running flows. Modeler marks assets with open workflows. Its workspace context menu opens the workflow in Resources, or the workflow catalog filtered to the asset when it has several flows. **Start workflow** lists definitions your identity may start. Check the asset, workflow name and definition version before selecting a flow. A read-only flow still lets you inspect its history.
 
-Open the assigned stage, read its brief and examine the attachments. When preparing an ontology review, **Create private bootstrap** saves the initial brief and materials. Save changes to the brief before preparing the review draft. After editing through a service-hosted review page, use **Refresh saved workflow** to retrieve its result in Modeler.
+Open the assigned stage, read its brief and examine the attachments. When preparing an ontology review, **Create private bootstrap** saves the initial brief and materials. Save changes to the brief before preparing the review draft. Open the ontology preparation editor from the selected stage in the Resources workflow catalog. Confirm the saved revision before using the draft for a decision.
 
 ## Make a review decision
 
