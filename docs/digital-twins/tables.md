@@ -38,6 +38,43 @@ at exactly 500 m belongs to Upper. The Missing row counts covered locations that
 elevation, and All includes that row. A nonempty Missing row has a valid-elevation count of
 zero. An Empty cell means no locations satisfy its selection.
 
+## Summarize elevation by region
+
+Use a polygon collection when the question is how much study area lies in each region or what
+the mean elevation is there. Regional totals use a sampling grid. Fractional membership cuts
+border cells at the polygon boundary. A mean uses only locations with a finite measurement.
+
+```kim
+namespace reports.terrain;
+
+define table regional_elevation as {
+  version: 1
+  inputs: {
+    height: {{ geography:Elevation in m }}
+    regions: {{ each earth:Region }}
+  }
+  dimensions: {
+    region: { objects: "regions", membership: "fraction", overlap: "error", outside: "bucket" }
+  }
+  measures: {
+    extent: { op: "area", unit: "ha" }
+    average: { op: "mean", source: "height", weight: "area", unit: "m" }
+  }
+  rows: ("region")
+  totals: ("rows")
+  cells: (
+    { id: "area", value: "extent", title: "Area ({unit})" }
+    { id: "mean", value: "average", title: "Mean elevation ({unit})" }
+  )
+};
+```
+
+In the focused twin, submit `reports.terrain.regional_elevation`. The table includes an
+Outside row for the part of the sampled footprint outside all regions. If polygon interiors
+overlap within the grid, this definition fails. For intentionally overlapping regions, use
+`overlap: "all"` and read All as the union of the contributing areas.
+[Object dimensions and spatial policies](https://github.com/integratedmodelling/klab-services/blob/9079020b1d36113d86971a97d91fdd2067ed0c09/docs/TABLES.md#summarize-values-by-polygon)
+
 ## Print or export from a behavior
 
 In a behavior hosted by the Runtime that owns the twin, import `core.context as context`.
@@ -56,5 +93,5 @@ definition, subject, modeled slice, and input revisions with the exported result
 
 The full guide covers shares, totals, nested detail, and explicitly selecting initialization.
 The implementation reference covers Java and HTTP clients, provenance, and the typed result.
-[Observation tables guide](https://github.com/integratedmodelling/klab-services/blob/cb3c34459e559cda402658f0003806a523b5e693/docs/TABLES.md) ·
-[Implementation and APIs](https://github.com/integratedmodelling/klab-services/blob/cb3c34459e559cda402658f0003806a523b5e693/docs/TABLES_IMPLEMENTATION.md)
+[Observation tables guide](https://github.com/integratedmodelling/klab-services/blob/9079020b1d36113d86971a97d91fdd2067ed0c09/docs/TABLES.md) ·
+[Implementation and APIs](https://github.com/integratedmodelling/klab-services/blob/9079020b1d36113d86971a97d91fdd2067ed0c09/docs/TABLES_IMPLEMENTATION.md)
