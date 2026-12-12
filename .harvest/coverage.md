@@ -2,6 +2,45 @@
 
 Reviewed on 1 December 2026 for scientists, modelers and Java developers working with the k.LAB 1.0 stack. The first exercise uses a subject and an available quality chosen from the reader's own project. It assumes access to an operational stack and an appropriate worldview. The rainfall and water-balance listings are language examples with deployment-specific terms and resource identifiers.
 
+## Digital twin configurations, 12 December 2026
+
+This focused review adds `digital-twins/topologies.md` and the five original,
+editable SVGs in `docs/media/twins/`. The harvester starter supplies the
+figures and common examples. This edition also links to the existing pages
+for working in a twin, lifetime, Java and the Runtime API. The home page,
+first observation and twin introduction lead to the same decision guide.
+
+The public links pin `klab-services` at `8e2be32c0f520ee4653940a967997ea7889a42ad`.
+The checkout advanced to `4476edaa0` during review. Its changes to source
+event reporting preserve the cross-twin examples here. The IDE evidence
+is `klab-ide` at `e290526f4a2995f176b9bd0d07a5556b2ebe14da` with
+`DigitalTwinSettingsPane.java` from the worktree, SHA-256
+`a2b13000bb3c6692f51ca04a310ed4b53325b896e52418a44872479e3fa5eaeb`.
+
+| Reader task | Evidence reviewed in Services unless indicated |
+| --- | --- |
+| Decide who sees the next correction and which URL to keep | `docs/DIGITALTWINS.md`, `DIGITAL_TWIN_DEPLOYMENT.md`, `TwinPublication`, `RuntimeTwinPublicationController`, `RuntimeTwinTemplate.vue`, `RuntimeDeploymentForm.vue` |
+| Configure the workshop and test isolation or live inheritance | IDE settings pane, `ProjectTwinSettings.vue`, `DigitalTwinDefinition.Template`, `TerminalSession`, `TerminalTwinDeployment`, `ProjectTwinDeploymentTest`, `InheritedRecompute` |
+| Connect two studies and refresh or retry | `docs/FEDERATED_TWINS.md`, `FEDERATED_TWINS_IMPLEMENTATION.md`, `ContextScope`, `ClientContextScope`, `TwinComposition`, `RuntimeService`, `ClientTwinCompositionTest`, `FixedHostCompositionRecoveryTest` |
+| Follow a storm and control downstream access | `docs/DIGITAL_TWIN_COMMUNICATION.md`, `TWIN_LINK_PERMISSIONS.md`, `FEDERATED_TWINS_OPERATIONS.md`, `CompositionLineage`, `FederatedEvents`, `TwinLinkPolicy`, `TwinLinks`, `TwinDelegation` |
+| Use the developer and Runtime reference pages | `ServicesAPI`, `RuntimeTwinCompositionController`, `RuntimeTwinDeploymentController`, `RuntimeService.watchComposition` and the client connection methods |
+
+Both MkDocs sites passed strict builds. Checked local links, anchors, image
+paths, source references and rendering at 390 pixels. Compiled the page's
+Java helper with JDK 21 and deserialized the three manifest variants with
+the Services API. All 17 client composition tests and three Neo4j recovery
+tests passed. The two project deployment and restart tests also passed
+when rerun with JUnit using temporary class-path manifests. The Windows
+Maven run's child JVM could not load the API from its long class path.
+UI and CLI labels were checked against source. The regional scenario is
+a worked example. No live regional network or Hub accounts were provisioned.
+
+The scoped scan read 14 sources and reported 54 additions, 73 changes
+and no removals. The `klab.component.opendata` checkout was unavailable
+and previous evidence was retained for `klab.component.geospatial.dioporco`.
+Neither supplies this chapter. The accepted inventory stays unchanged
+until the other stack changes are reviewed.
+
 ## Reconciled edition, 8 December 2026
 
 This review covers 256 added and 128 changed evidence files with no removals.
@@ -120,7 +159,7 @@ The expanded edition keeps the first-observation and results URLs and adds the f
 | Page or page family under `docs/` | Evidence used for this edition |
 | --- | --- |
 | `index.md` | Services `docs/KLAB.md` (scientific interoperability, governance and the four services) and `docs/presentations/SEMANTIC_COMMONS.md` (question, context and evidence); IDE `docs/GETTING_STARTED.md` and `docs/DIGITAL_TWINS.md` for the first actions. |
-| `digital-twins/index.md`, `working.md`, `lifetime.md` and `guide/results.md` | IDE `docs/DIGITAL_TWINS.md` (creation form, focus, observer, activities and graph); services `docs/DIGITALTWINS.md`, `docs/PERSISTENT_TWINS.md`, `docs/PROVENANCE.md`, `Persistence`, `RuntimeTwinViewController` and the map and graph components. Distributed twin composition in `docs/DISTRIBUTED_TWINS.md` is a proposal. |
+| `digital-twins/index.md`, `working.md`, `lifetime.md` and `guide/results.md` | IDE `docs/DIGITAL_TWINS.md` (creation form, focus, observer, activities and graph); services `docs/DIGITALTWINS.md`, `docs/PERSISTENT_TWINS.md`, `docs/PROVENANCE.md`, `Persistence`, `RuntimeTwinViewController` and the map and graph components. The first edition covered the proposal in `docs/DISTRIBUTED_TWINS.md`. The 12 December review above covers the implemented configurations. |
 | `digital-twins/agent-based-modeling.md` | Bind an observer, create a coordinating twin, discover a recipient, acknowledge a modeled storm and recover state. Services `docs/AGENTS.md` §10.1, `docs/KIM.md` §11, `docs/PERSISTENT_TWINS.md` (context and observation bindings), `docs/AGENT_COMMUNICATION.md` (events, contact and live verification). See the scoped verification below. |
 | `reference/languages/index.md`, `observables.md`, `worldview.md`, `kim.md`, `strategies.md`, `kactors.md` | The five `klab-languages` Xtext grammars and generator registrations; observation `SYNTAX.md`; services `docs/OBSERVABLES.md`, `ONTOLOGY_LANGUAGE.md`, `KIM.md`, `EXPRESSIONS.md`, `OBSERVATION.md`, `AGENTS.md` and `DATAFLOW.md`. `ProjectStorage.ResourceType` and `DocumentTemplates` establish the behavior filename conventions. Language development notes on consequences and durations remain background for this introductory reference. |
 | `reference/scopes.md` | Services `docs/SCOPES.md`, the public service, user, session and context scope interfaces, `ClientUserScope`, `ClientSessionScope`, `ClientContextScope`, and the Runtime controller's context and session bindings. |

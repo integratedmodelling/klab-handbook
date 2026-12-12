@@ -16,7 +16,7 @@ This is the rationale for a **semantic commons**. A hydrologist can contribute a
 
 A result carries a meaning, a context and a history. Use the Worldview explorer to understand the meaning, then use the twin to inspect the geometry, values, contributing activities and dataflow. [How k.LAB chooses a method](guide/resolution.md) · [Read a result and its provenance](guide/results.md) · [k.LAB terms in context](guide/glossary.md)
 
-Use the **Digital twins** chapter when you return to a study or share it with a colleague. The **Reference** explains what a declaration means, which scope a call requires, and which service owns the answer. [Work in a twin](digital-twins/working.md) · [Languages](reference/languages/index.md) · [Scopes](reference/scopes.md) · [Services](reference/services/index.md)
+Use the **Digital twins** chapter when you return to a study or share it with a colleague. [Compare configurations](digital-twins/topologies.md) to decide who should see the next change. The **Reference** explains what a declaration means, which scope a call requires, and which service owns the answer. [Work in a twin](digital-twins/working.md) · [Languages](reference/languages/index.md) · [Scopes](reference/scopes.md) · [Services](reference/services/index.md)
 
 ## Contribute data or knowledge
 

@@ -12,6 +12,8 @@ The knowledge graph also contains subjects, relationships and activities. Use **
 
 A twin can outlast the client that opened it. Return to the same hosting Runtime and use the saved configuration and rights. Its persistence policy governs cleanup. Reopening durable data and resuming a simulation that was active during a restart have different requirements. Check the latest committed observations and activity when returning to a study. [Digital twins](../../../digital-twins/index.md) · [Access and lifetime](../../../digital-twins/lifetime.md)
 
+A Runtime can also publish a template for private launches, maintain a live parent for local children or host a composition of independent sources. [Compare the configurations](../../../digital-twins/topologies.md) before choosing a host and deciding which data it should receive.
+
 [Public API](api.md) · [Configuration](configuration.md) · [Web API](web-api.md)
 
-[Detailed service guide](https://github.com/integratedmodelling/klab-services/blob/8737d5e1f7b5301bbaee8c6cdf8a1936a607116d/docs/DIGITALTWINS.md)
+[Detailed service guide](https://github.com/integratedmodelling/klab-services/blob/8e2be32c0f520ee4653940a967997ea7889a42ad/docs/DIGITALTWINS.md)

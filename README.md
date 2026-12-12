@@ -2,7 +2,7 @@
 
 [Read the published handbook](https://integratedmodelling.github.io/klab-handbook/)
 
-The handbook introduces the scientific rationale for a semantic commons and takes readers into Modeler to make an observation. It covers working in digital twins, publishing knowledge and building Java integrations. The reference explains the languages, scopes and four operational services, including their public contracts, configuration and HTTP APIs. [Handbook home](docs/index.md) · [Digital twins](docs/digital-twins/index.md) · [Service reference](docs/reference/services/index.md) · [Java guide](docs/developers/java.md)
+The handbook introduces the scientific rationale for a semantic commons and takes readers into Modeler to make an observation. It covers working in digital twins, publishing knowledge and building Java integrations. The reference explains the languages, scopes and four operational services, including their public contracts, configuration and HTTP APIs. [Handbook home](docs/index.md) · [Digital twins](docs/digital-twins/index.md) · [Configurations and topologies](docs/digital-twins/topologies.md) · [Service reference](docs/reference/services/index.md) · [Java guide](docs/developers/java.md)
 
 ## Build and read locally
 
@@ -14,7 +14,7 @@ python -m mkdocs build --strict
 python -m mkdocs serve
 ```
 
-Open the local address printed by MkDocs for search and live preview. The build also writes `site/index.html`, which you can open directly for offline reading. The source pages, figure, styles and complete Maven example live under [docs](docs/). The example has a [build descriptor](docs/examples/observation-client/pom.xml) and [Java source](docs/examples/observation-client/src/main/java/org/example/klab/ObserveQuality.java). Its `--help` path runs without a service connection.
+Open the local address printed by MkDocs for search and live preview. The build also writes `site/index.html`, which you can open directly for offline reading. The source pages, figures, styles and complete Maven example live under [docs](docs/). The example has a [build descriptor](docs/examples/observation-client/pom.xml) and [Java source](docs/examples/observation-client/src/main/java/org/example/klab/ObserveQuality.java). Its `--help` path runs without a service connection.
 
 ## Maintain the edition
 

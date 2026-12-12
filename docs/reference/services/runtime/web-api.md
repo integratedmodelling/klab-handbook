@@ -19,4 +19,18 @@ curl --fail --header "Authorization: Bearer $KLAB_TOKEN" "$RUNTIME_ROOT/api/v1/c
 
 For a submission, keep the original context for polling and retrieving the job on the **Runtime**. On success, use the observation ID within that twin to inspect its dataflow, provenance and values. The web dashboard also offers readable maps and graphs for twins visible to the visitor. A visible map alone grants no permission to submit observations. [Shared job semantics](../index.md#jobs) · [Work in a twin](../../../digital-twins/working.md)
 
-[HTTP controller and request types](https://github.com/integratedmodelling/klab-services/blob/8737d5e1f7b5301bbaee8c6cdf8a1936a607116d/klab.services.runtime.server/src/main/java/org/integratedmodelling/klab/services/runtime/server/controllers/RuntimeServerController.java)
+## Connect and monitor twins
+
+Use the authenticated user scope. The following routes are relative to `/api/v1/twin-compositions`.
+
+| Method and route | Purpose |
+| --- | --- |
+| `POST` on the base path | Submit a `TwinComposition` to the chosen host. Save the request UUID and the activated context ID. |
+| `GET /requests/{id}` | Use the request UUID to inspect the state, projection revision and ordered source positions. |
+| `POST /requests/{id}/refresh` | Advance the authorized view from its source journals. |
+| `GET /sources/{id}/links` | As the owner, use the source context ID to read the current rules and revision. |
+| `POST /sources/{id}/links` | Replace all rules at the expected revision. On HTTP 409, reread and reconcile before retrying. |
+
+On the receiving host, `PUT /api/v1/twin-deployments/{id}/federated-events/{composition}` installs a watch. Use the deployed receiver’s context ID and the composition context ID. `DELETE` on the same route removes it. See [the storm example](../../../digital-twins/topologies.md#one-storm-across-two-regions) and [the full federation API](https://github.com/integratedmodelling/klab-services/blob/8e2be32c0f520ee4653940a967997ea7889a42ad/docs/FEDERATED_TWINS_IMPLEMENTATION.md#http-and-java-entry-points).
+
+[Runtime controller](https://github.com/integratedmodelling/klab-services/blob/8e2be32c0f520ee4653940a967997ea7889a42ad/klab.services.runtime.server/src/main/java/org/integratedmodelling/klab/services/runtime/server/controllers/RuntimeServerController.java) · [Composition controller](https://github.com/integratedmodelling/klab-services/blob/8e2be32c0f520ee4653940a967997ea7889a42ad/klab.services.runtime.server/src/main/java/org/integratedmodelling/klab/services/runtime/server/controllers/RuntimeTwinCompositionController.java) · [Deployment controller](https://github.com/integratedmodelling/klab-services/blob/8e2be32c0f520ee4653940a967997ea7889a42ad/klab.services.runtime.server/src/main/java/org/integratedmodelling/klab/services/runtime/server/controllers/RuntimeTwinDeploymentController.java)

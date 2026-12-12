@@ -21,6 +21,7 @@ nav:
       - Command line: guide/cli.md
   - Digital twins:
       - Choose or create a twin: digital-twins/index.md
+      - Configurations and topologies: digital-twins/topologies.md
       - Work in a twin: digital-twins/working.md
       - Agent-based modeling: digital-twins/agent-based-modeling.md
       - Observation tables: digital-twins/tables.md

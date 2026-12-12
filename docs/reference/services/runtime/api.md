@@ -12,4 +12,10 @@ Use `org.integratedmodelling.klab.api.services.RuntimeService` for operations ho
 
 In a client, select the particular subject using `twin.within(subject)`. Resolve the full observable in that view, set the geometry and submit. Inspect the returned observation, including its notifications and whether it is empty, before consuming values. A timeout ends the caller's wait. Inspect the activity before resubmitting. [Complete Java example](../../../developers/observations.md) · [Runtime web API](web-api.md)
 
-[Full RuntimeService interface](https://github.com/integratedmodelling/klab-services/blob/8737d5e1f7b5301bbaee8c6cdf8a1936a607116d/klab.core.api/src/main/java/org/integratedmodelling/klab/api/services/RuntimeService.java)
+## Compose and follow sources
+
+Start with the [Java example](../../../digital-twins/topologies.md#connect-from-java). `ContextScope.connectReadOnlyOn` creates an inspection view. `connectOn` with another root and a request UUID requests scientific composition. If the owner supplies only published routes, `TwinComposition.connect` opens the new view from those routes.
+
+Use `RuntimeService.compositionOutcome` to check a request and `refreshComposition` to advance an on-demand view. `twinLinks` and `setTwinLinks` let the owner read and replace a versioned link policy. For unattended work, obtain a Hub grant and the source owners’ approvals before calling `bindCompositionDelegation` or `bindCompositionDependencies`. Use `watchComposition` to send events to a deployed twin owned by the caller on the same host.
+
+[Full RuntimeService interface](https://github.com/integratedmodelling/klab-services/blob/8e2be32c0f520ee4653940a967997ea7889a42ad/klab.core.api/src/main/java/org/integratedmodelling/klab/api/services/RuntimeService.java)

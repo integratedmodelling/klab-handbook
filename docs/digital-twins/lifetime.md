@@ -8,6 +8,10 @@ The Modeler creation form displays the initial rights. In this edition its acces
 
 Give your collaborator the Runtime identity, twin ID and, for a specific finding, the observation ID and time state. Ask them to open the twin using their own identity. A recipient who can read a result may still need separate access to its source resources or models to repeat the computation.
 
+## Share a launch, a report or a result
+
+A [template link](topologies.md#a-fresh-study-at-each-launch) starts a separate instance. In a hierarchy, every child keeps access to its original live parent, even after the owner withdraws the launch link. A [guest report](topologies.md#publish-a-report-for-guests) discloses only the published content to anyone with its link. A [federation link](topologies.md#choose-what-crosses-a-link) can restrict selected observations and operations to a Hub account or group.
+
 ## Choose a persistence policy
 
 | Policy | What happens to the study |

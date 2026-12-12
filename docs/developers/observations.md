@@ -35,6 +35,10 @@ Use the full example for input checks, authentication, startup and cleanup. The 
 
 For a successful submission, record the returned observation ID and twin ID. Reopen that observation in Modeler to inspect its geometry, time state and provenance. Reused observations can satisfy a request, so a successful call does not imply a new data acquisition. [Read the result](../guide/results.md)
 
+## Combine observations from different hosts
+
+To inspect two existing studies together, use [Connect from Java](../digital-twins/topologies.md#connect-from-java). The new context has its own ID and a coordinator that you can choose independently of the source Runtimes. For a derived result that must follow source changes, review the [scientific composition example](../digital-twins/topologies.md#a-joint-view-across-providers).
+
 ## Create a working twin when needed
 
 In an authenticated application with a selected operational `RuntimeService runtime` and `UserScope user`, the session creates a new context. This follows the Modeler creation path:

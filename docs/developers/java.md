@@ -34,3 +34,7 @@ The help output identifies three operations. One argument lists visible twins on
 | `ContextScope` | A particular digital twin. A derived scope can select a subject or an observer while retaining the twin. |
 
 Service discovery continues as services come online. The example listens for an operational Runtime with the requested service ID, checks already discovered instances and uses a bounded wait. This prevents a second visible Runtime from silently receiving the request. An application embedded in a running Modeler can reuse the host's scope. A standalone client initializes its own Engine and shuts it down on exit. [Submit and inspect a quality](observations.md)
+
+## Connect digital twins
+
+Once you can open a context, [compare twin topologies](../digital-twins/topologies.md) and [create a read-only composition in Java](../digital-twins/topologies.md#connect-from-java). Keep the request UUID when retrying a connection.
