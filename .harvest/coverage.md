@@ -2,6 +2,25 @@
 
 Reviewed on 1 December 2026 for scientists, modelers and Java developers working with the k.LAB 1.0 stack. The first exercise uses a subject and an available quality chosen from the reader's own project. It assumes access to an operational stack and an appropriate worldview. The rainfall and water-balance listings are language examples with deployment-specific terms and resource identifiers.
 
+
+## Direct project deployment review
+
+This focused pass gives direct deployment its own first page in Digital twins,
+with entry points from the twin overview, command line and topology guide. It
+keeps the existing topology and template URLs.
+
+| Reader task | Owning evidence |
+| --- | --- |
+| Prepare and initialize one case | Services `docs/DIGITAL_TWIN_DEPLOYMENT.md`, `docs/DIGITALTWINS.md`, `DigitalTwinDefinition`, `DigitalTwinInitialization` |
+| Preview, deploy and reopen | Services `RuntimeDeploymentForm`, `ProjectTwinDeployments`, `TerminalSession` and `TerminalTwinDeployment`; IDE `WorkspaceEditor` and `DigitalTwinSettingsPane` |
+| Reuse project models within one twin | Services `TwinDeployment`, `ServiceContextScope`, `PrioritizerImpl`, `ProjectTwinDeploymentTest` and `TerminalTwinDeploymentTest` |
+
+The dependency instructions describe the Services and IDE worktrees. Availability
+depends on the installed Runtime and client builds. The basin example illustrates
+the workflow and supplies no measured runoff result. Strict MkDocs builds passed for both the handbook and the starter,
+and the six harvester tests passed. This focused pass retains the last accepted
+inventory for the wider stack.
+
 ## Digital twin configurations, 12 December 2026
 
 This focused review adds `digital-twins/topologies.md` and the five original,

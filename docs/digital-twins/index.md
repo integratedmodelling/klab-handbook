@@ -2,6 +2,8 @@
 
 A digital twin is the working record for a real or hypothetical system. In a watershed study, the watershed can be a subject, rainfall over it a quality, and a storm an event with a time interval. The twin connects these observations to each other and to the activities that produced them. Its Runtime keeps the graph, stored values and schedule. The worldview supplies the meanings that a scientist can use across different twins.
 
+For a defined case, [deploy a k.IM project directly](project-deployment.md) to prepare one working twin with its initial evidence.
+
 Should colleagues edit one study, each run a private experiment, or combine data from different agencies? [Compare digital twin configurations](topologies.md) using the same basin, two survey teams and a shared storm feed.
 
 ## Open an existing study
